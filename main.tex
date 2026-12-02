@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+% Writing prompts: shown in grey in the PDF; delete each one once the section is written.
+\newcommand{\prompt}[1]{{\color{gray}\small\itshape #1\par}}
+
+\title{Research Plan\\[0.3em]
+\large Propeller--Wing--Nacelle--Inlet Interaction Effects:\\ a 3D URANS Study}
+\author{Carel van Daelen}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\section{Introduction and motivation}
+\prompt{Goal: about one page on why the problem matters, ending in a two-sentence problem statement that does not name the method.}
+\prompt{Why is drag more critical to range for battery-electric aircraft than for fuel-burning ones? Why do they need relatively large cooling inlets (low $\Delta T$)? How large is cooling drag as a share of total drag? Can the Meredith effect still pay off? Why place the inlet on the nacelle, in the slipstream? How do AnDREA and the E9X fit in?}
+
+% =====================================================================
+\section{State of the art}
+\prompt{Goal: per theme, what is established, what conflicts, and what is simplified or missing. Write per theme, not per paper.}
+
+\subsection{Propeller--wing interaction}
+\prompt{Slipstream effect on local lift, drag and spanwise load; swirl recovery; wing upwash on the propeller; inboard-up vs outboard-up rotation; size of the effects.}
+
+\subsection{Inlet in a propeller slipstream}
+\prompt{Total-pressure recovery, distortion and mass-flow capture behind a propeller; blade-passing unsteadiness, blade wakes and tip vortices entering the inlet; turboprop intake literature; effect of the inlet and nacelle on propeller performance.}
+
+\subsection{Cooling-duct and heat-exchanger aerodynamics}
+\prompt{Definition and bookkeeping of cooling drag; heat-exchanger modelling in CFD (porous medium, pressure jump, coupled BCs); tilted heat exchangers; effect of outlet position and exit velocity on the wing.}
+
+\subsection{High-lift and flap interaction}
+\prompt{Slipstream effect on flap effectiveness and separation; the nacelle--wing--flap junction; an outlet jet near the flap; cruise vs high-lift differences.}
+
+\subsection{Numerical methods}
+\prompt{Fidelity used in comparable studies (resolved blades, actuator disk/line, RANS, URANS, scale-resolving); turbulence models and corrections; time steps, revolutions, mesh sizes and cost.}
+
+% =====================================================================
+\section{Research gap}
+\prompt{Goal: one sentence stating the gap, evidence that it exists, and an argument that it is worth closing. Which combination has nobody studied together, at what fidelity? What do the closest papers simplify? Would closing it change a design decision? Is it feasible within the thesis?}
+
+% =====================================================================
+\section{Research objective and research questions}
+\prompt{Goal: one objective (``The objective is to \ldots\ by \ldots''), one main question and 2--4 sub-questions, agreed with the supervisor by about 29 Dec 2026.}
+\prompt{Decide first: direction of interaction, independent variables (duct, condition, thrust, cooling mass flow), dependent variables, and whether unsteadiness is part of the question. Check that each question is answerable within the budget, follows from the gap, and has a hypothesis.}
+
+\subsection*{Research objective}
+
+\subsection*{Main research question}
+
+\subsection*{Sub-questions}
+
+% =====================================================================
+\section{Methodology}
+\prompt{Goal: every setup choice justified by a source or a reasoned trade-off; keep it consistent with the simulation configuration register.}
+
+\subsection{Geometry and configurations}
+
+\subsection{Propeller representation}
+\prompt{Resolved blades on a sliding or overset mesh vs actuator disk/line; what each loses for an inlet in the slipstream.}
+
+\subsection{Turbulence and transition modelling}
+\prompt{k-$\omega$ SST vs Spalart--Allmaras; corrections; is transition relevant at wind-tunnel Reynolds numbers?}
+
+\subsection{Mesh, domain and boundary conditions}
+\prompt{y+ target and refinement regions; free air vs tunnel walls; half model; compressibility; heat-exchanger boundary condition and fallback.}
+
+\subsection{Time stepping and convergence}
+\prompt{Degrees per time step; revolutions to periodic state; periodicity criterion.}
+
+% =====================================================================
+\section{Verification and validation}
+\prompt{Verification: mesh independence (GCI), time-step independence, iterative convergence. Validation without AnDREA wind-tunnel data: building blocks (isolated propeller, propeller--wing, duct) with public datasets; acceptable agreement per quantity; physics left unvalidated.}
+
+% =====================================================================
+\section{Test matrix and analysis}
+\prompt{Reference cases needed to isolate interaction effects; case combinations per sub-question; total cost. Metrics for propeller, inlet, duct/outlet, wing/flap; thrust--drag and cooling-drag bookkeeping; time- and phase-averaging.}
+
+\begin{table}[h]
+\centering
+\caption{Simulation cases (to be filled in).}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Priority & Duct & Condition & Propeller & Sub-question & Cost (core-h) \\
+\midrule
+ & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Expected results and contribution}
+\prompt{Hypothesis per sub-question with physical reasoning; scientific contribution; practical contribution to AnDREA; foreseen limitations.}
+
+% =====================================================================
+\section{Planning and risk management}
+\prompt{Formal milestones and dates; phase durations; when external inputs are needed; compute budget. Risks: late geometry, no HX tool, missing operating conditions, URANS cost, no validation data, each with a fallback.}
+
+% =====================================================================
+% References: link Zotero to Overleaf, then uncomment these lines.
+% \bibliographystyle{plain}
+% \bibliography{references}
+
+\end{document}
