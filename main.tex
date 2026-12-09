@@ -1,113 +1,195 @@
+% =====================================================================
+% Project Plan -- AE4010 Research Methodologies (template version 2026/27)
+% Limit: 5 pages for sections 1-5. References and appendices do not count.
+% Grey \prompt{...} lines are writing guidance: delete each one once the
+% section is written (or set \showpromptsfalse below to hide them all).
+% =====================================================================
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.95]{helvet}          % Arial-like body text, as in the template
+\renewcommand{\familydefault}{\sfdefault}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{xcolor}
+\usepackage[parfill]{parskip}             % blank line between paragraphs, no indent
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[round,authoryear]{natbib}     % (author, year) citations; check style with supervisor
 \usepackage[hidelinks]{hyperref}
 
-% Writing prompts: shown in grey in the PDF; delete each one once the section is written.
-\newcommand{\prompt}[1]{{\color{gray}\small\itshape #1\par}}
+% ---- Template look: blue serif headings, page number bottom right ----
+\definecolor{headblue}{RGB}{47,84,150}
+\titleformat{\section}{\fontfamily{ptm}\selectfont\LARGE\color{headblue}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\fontfamily{ptm}\selectfont\Large\color{headblue}}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{14pt}{4pt}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+\DeclareCaptionFont{headblue}{\color{headblue}}
+\captionsetup[table]{position=above,font={small,it,headblue},labelsep=space,skip=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlist[itemize]{nosep,topsep=2pt}
+\setlist[enumerate]{nosep,topsep=2pt}
 
-\title{Research Plan\\[0.3em]
-\large Propeller--Wing--Nacelle--Inlet Interaction Effects:\\ a 3D URANS Study}
-\author{Carel van Daelen}
-\date{\today}
+% ---- Writing prompts ----
+\newif\ifshowprompts
+\showpromptstrue
+\newcommand{\prompt}[1]{\ifshowprompts{\color{gray}\small\itshape #1\par}\fi}
+\newcommand{\fillin}[1]{\ifshowprompts{\color{gray}\itshape #1}\fi}  % inline version
+
+\newcommand{\plantitle}{Propeller--Wing--Nacelle--Inlet Interaction Effects: a 3D URANS Study}
 
 \begin{document}
-\maketitle
+
+\thispagestyle{fancy}
+\begin{center}
+  {\fontsize{24}{29}\selectfont \plantitle\par}
+  \vspace{2pt}
+  {\normalsize Carel van Daelen \quad\textbar\quad Student number: \quad\textbar\quad Supervisor: Tomas \par}
+\end{center}
+\vspace{4pt}
 
 % =====================================================================
-\section{Introduction and motivation}
-\prompt{Goal: about one page on why the problem matters, ending in a two-sentence problem statement that does not name the method.}
-\prompt{Why is drag more critical to range for battery-electric aircraft than for fuel-burning ones? Why do they need relatively large cooling inlets (low $\Delta T$)? How large is cooling drag as a share of total drag? Can the Meredith effect still pay off? Why place the inlet on the nacelle, in the slipstream? How do AnDREA and the E9X fit in?}
+\section{Introduction and Relevance of the Project}
+\prompt{Template: introduce the general area and its relevance to society, science or industry; describe the state of the art for your specific topic only, with references and your own assessment of the evidence; identify the research gaps and make clear which ones you focus on.}
+\prompt{Relevance: why drag matters more for battery-electric range; why electric aircraft need relatively large cooling inlets (low $\Delta T$); size of cooling drag; Meredith effect at low $\Delta T$; why the inlet sits on the nacelle in the slipstream; AnDREA and the E9X.}
+\prompt{State of the art, per theme: propeller--wing interaction; inlet in a propeller slipstream; cooling-duct and heat-exchanger aerodynamics; high-lift and flap interaction; numerical methods (fidelity, turbulence models, cost).}
+\prompt{Research gap: one sentence stating the gap, evidence that it exists (what the closest papers simplify), and which part of it this project addresses.}
 
 % =====================================================================
-\section{State of the art}
-\prompt{Goal: per theme, what is established, what conflicts, and what is simplified or missing. Write per theme, not per paper.}
+\section{Research Questions}
+\prompt{Template: one main research question that is Relevant (to society or science) and that this project contributes to but does not fully solve; below it, sub-questions that the project answers fully. Each sub-question must be Anchored (linked to a gap from Section 1), Researchable (with the methods of Section 3) and Precise (answerable unambiguously). Avoid yes/no questions.}
 
-\subsection{Propeller--wing interaction}
-\prompt{Slipstream effect on local lift, drag and spanwise load; swirl recovery; wing upwash on the propeller; inboard-up vs outboard-up rotation; size of the effects.}
+\textbf{Main research question}
 
-\subsection{Inlet in a propeller slipstream}
-\prompt{Total-pressure recovery, distortion and mass-flow capture behind a propeller; blade-passing unsteadiness, blade wakes and tip vortices entering the inlet; turboprop intake literature; effect of the inlet and nacelle on propeller performance.}
+\prompt{Decide first: direction of interaction, independent variables (duct, condition, thrust, cooling mass flow), dependent variables, and whether unsteadiness is part of the question.}
 
-\subsection{Cooling-duct and heat-exchanger aerodynamics}
-\prompt{Definition and bookkeeping of cooling drag; heat-exchanger modelling in CFD (porous medium, pressure jump, coupled BCs); tilted heat exchangers; effect of outlet position and exit velocity on the wing.}
-
-\subsection{High-lift and flap interaction}
-\prompt{Slipstream effect on flap effectiveness and separation; the nacelle--wing--flap junction; an outlet jet near the flap; cruise vs high-lift differences.}
-
-\subsection{Numerical methods}
-\prompt{Fidelity used in comparable studies (resolved blades, actuator disk/line, RANS, URANS, scale-resolving); turbulence models and corrections; time steps, revolutions, mesh sizes and cost.}
+\textbf{Sub-questions}
+\begin{enumerate}[label=\arabic*.]
+  \item \fillin{Sub-question 1, with the gap it is anchored to.}
+  \item \fillin{Sub-question 2.}
+  \item \fillin{Sub-question 3 (2--4 in total).}
+\end{enumerate}
 
 % =====================================================================
-\section{Research gap}
-\prompt{Goal: one sentence stating the gap, evidence that it exists, and an argument that it is worth closing. Which combination has nobody studied together, at what fidelity? What do the closest papers simplify? Would closing it change a design decision? Is it feasible within the thesis?}
+\section{Methods, tools, and expected results}
+\prompt{Template: how each research question will be answered, with literature for the theory and methods; the steps of the methodology; the set-up and its limitations (a simulation counts as an experiment, so describe its set-up, documentation and limitations); technical details such as machines and software, and why you chose them; and a table of the expected data and results.}
 
-% =====================================================================
-\section{Research objective and research questions}
-\prompt{Goal: one objective (``The objective is to \ldots\ by \ldots''), one main question and 2--4 sub-questions, agreed with the supervisor by about 29 Dec 2026.}
-\prompt{Decide first: direction of interaction, independent variables (duct, condition, thrust, cooling mass flow), dependent variables, and whether unsteadiness is part of the question. Check that each question is answerable within the budget, follows from the gap, and has a hypothesis.}
+\subsection{Simulation approach and set-up}
+\prompt{Geometry and configurations (which duct first, cruise and high-lift); propeller representation (resolved blades on a sliding mesh vs actuator methods); turbulence model and corrections (k-$\omega$ SST vs Spalart--Allmaras); transition; mesh strategy and y+ target; domain (free air vs tunnel walls, half model); heat-exchanger boundary condition; time step and periodic convergence. Justify each choice with a source or trade-off, consistent with the simulation configuration register.}
 
-\subsection*{Research objective}
+\subsection{Verification and validation}
+\prompt{Mesh and time-step independence (e.g.\ GCI); validation in building blocks (isolated propeller, propeller--wing, duct) with public experimental data, since AnDREA wind-tunnel data comes after the thesis; acceptable agreement per quantity.}
 
-\subsection*{Main research question}
+\subsection{Test matrix and analysis}
+\prompt{Reference cases needed to isolate interaction effects; case list per sub-question; metrics (propeller, inlet, duct/outlet, wing/flap); thrust--drag and cooling-drag bookkeeping; time- and phase-averaging.}
 
-\subsection*{Sub-questions}
+\subsection{Tools and computational resources}
+\prompt{Solver software, meshing and post-processing tools, programming language, and computing facility (e.g.\ DelftBlue), with the reason for each choice and the estimated compute budget.}
 
-% =====================================================================
-\section{Methodology}
-\prompt{Goal: every setup choice justified by a source or a reasoned trade-off; keep it consistent with the simulation configuration register.}
+\subsection{Limitations}
+\prompt{Limitations of the simulation environment and set-up: URANS assumptions, simplified heat exchanger, no own validation data, number of cases the budget allows.}
 
-\subsection{Geometry and configurations}
-
-\subsection{Propeller representation}
-\prompt{Resolved blades on a sliding or overset mesh vs actuator disk/line; what each loses for an inlet in the slipstream.}
-
-\subsection{Turbulence and transition modelling}
-\prompt{k-$\omega$ SST vs Spalart--Allmaras; corrections; is transition relevant at wind-tunnel Reynolds numbers?}
-
-\subsection{Mesh, domain and boundary conditions}
-\prompt{y+ target and refinement regions; free air vs tunnel walls; half model; compressibility; heat-exchanger boundary condition and fallback.}
-
-\subsection{Time stepping and convergence}
-\prompt{Degrees per time step; revolutions to periodic state; periodicity criterion.}
-
-% =====================================================================
-\section{Verification and validation}
-\prompt{Verification: mesh independence (GCI), time-step independence, iterative convergence. Validation without AnDREA wind-tunnel data: building blocks (isolated propeller, propeller--wing, duct) with public datasets; acceptable agreement per quantity; physics left unvalidated.}
-
-% =====================================================================
-\section{Test matrix and analysis}
-\prompt{Reference cases needed to isolate interaction effects; case combinations per sub-question; total cost. Metrics for propeller, inlet, duct/outlet, wing/flap; thrust--drag and cooling-drag bookkeeping; time- and phase-averaging.}
+\subsection{Expected data and results}
+\prompt{Briefly describe the expected results per sub-question, then list the data the project produces or reuses in Table~\ref{tab:data}.}
 
 \begin{table}[h]
 \centering
-\caption{Simulation cases (to be filled in).}
-\begin{tabular}{@{}llllll@{}}
-\toprule
-Priority & Duct & Condition & Propeller & Sub-question & Cost (core-h) \\
-\midrule
+\caption{Expected data}
+\label{tab:data}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{2.4cm}|}
+\hline
+\textbf{Type of data} & \textbf{File format(s)} & \textbf{How will data be collected (for re-used data: source and terms of use)?} & \textbf{Purpose of processing} & \textbf{Storage location} & \textbf{Who will have access to the data} \\
+\hline
  & & & & & \\
+\hline
+ & & & & & \\
+\hline
+ & & & & & \\
+\hline
+\end{tabular}
+\end{table}
+\prompt{Possible rows: AnDREA geometry (CAD), meshes, CFD solution and time-series data, post-processed coefficients and figures, re-used validation datasets.}
+
+% =====================================================================
+\section{Planning}
+\prompt{Template: work packages (no more than 10) and their links; restrictions on the tasks; contingencies for the main risks; a schedule with time estimates (some tasks concurrent) including the key review points (Kick-off, Research Proposal, Mid-term Review, Green light Review), milestones (end of experimental phases) and deliverables. Remember holidays, breaks and buffers. The Gantt chart can go in Appendix B.}
+
+\textbf{Work packages}
+
+\begin{table}[h]
+\centering
+\caption{Work packages}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{3.2cm}l@{}}
+\toprule
+WP & Description & Depends on & Duration \\
+\midrule
+WP1 & & & \\
+WP2 & & & \\
+WP3 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Key review points and milestones}
+
+\begin{itemize}
+  \item Kick-off: 17 November 2026
+  \item Research Proposal: \fillin{date}
+  \item Mid-term Review: \fillin{date}
+  \item Green light Review: \fillin{date}
+\end{itemize}
+
+\textbf{Risks and contingencies}
+
+\begin{table}[h]
+\centering
+\caption{Main risks and contingencies}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+Risk & Effect on the project & Contingency \\
+\midrule
+Geometry or operating conditions arrive late & Set-up and meshing delayed & \\
+Heat-exchanger tool not available & No realistic duct boundary condition & \\
+Resolved-propeller URANS too expensive & Fewer cases than planned & \\
+No validation data for the full configuration & Weaker credibility & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 % =====================================================================
-\section{Expected results and contribution}
-\prompt{Hypothesis per sub-question with physical reasoning; scientific contribution; practical contribution to AnDREA; foreseen limitations.}
+\section{Conclusions}
+\prompt{Template: a short conclusion of the Project Plan (not of the project itself): precise, unique, clear and accurate.}
 
 % =====================================================================
-\section{Planning and risk management}
-\prompt{Formal milestones and dates; phase durations; when external inputs are needed; compute budget. Risks: late geometry, no HX tool, missing operating conditions, URANS cost, no validation data, each with a fallback.}
+% Note: the references and appendices do not count towards the 5-page limit.
+\clearpage
 
-% =====================================================================
-% References: link Zotero to Overleaf, then uncomment these lines.
-% \bibliographystyle{plain}
+% ---- References ----
+% Once Zotero is linked (Integrations > Zotero), delete the \section*{References}
+% line and the prompt below, and uncomment the two lines after them.
+\section*{References}
+\prompt{Give the cited authors credit and enough information to find each source. Check every entry from the reference manager for completeness and correctness. (Author, year) citations are set up via natbib; check the preferred style with your supervisor.}
+% \bibliographystyle{plainnat}
 % \bibliography{references}
+
+% ---- Appendices ----
+\section*{Appendix A: AI Statement (mandatory)}
+\prompt{State whether you used AI tools. If so: which tool(s) (model, version, effort), and how you used them: the category (e.g.\ grammar, idea exploration, literature search, literature synthesis, revising argumentation), the purpose, and the level of AI contribution.}
+
+\section*{Appendix B: Gantt Chart}
+\prompt{Gantt chart, and optionally a Work Breakdown Structure and/or Work Flow Diagram.}
 
 \end{document}
