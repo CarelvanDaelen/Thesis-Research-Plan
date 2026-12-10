@@ -61,82 +61,24 @@
 \section{Introduction and Relevance of the Project}
 \prompt{Template: introduce the general area and its relevance to society, science or industry; describe the state of the art for your specific topic only, with references and your own assessment of the evidence; identify the research gaps and make clear which ones you focus on.}
 \prompt{Relevance: why drag matters more for battery-electric range; why electric aircraft need relatively large cooling inlets (low $\Delta T$); size of cooling drag; Meredith effect at low $\Delta T$; why the inlet sits on the nacelle in the slipstream; AnDREA and the E9X.}
-% ---------------------------------------------------------------------
-% [Claude 2026-12-10] STRUCTURE SUGGESTION (delete once handled).
-% The paragraph now mixes four things in one block: relevance, the AnDREA project,
-% the cooling problem and inlet-placement state of the art. The template asks for
-% relevance -> state of the art -> gap, so a chain like this reads better:
-%   P1 Relevance: battery-electric range is limited and scales with L/D, so drag
-%      reduction is a direct range lever -> AnDREA/E9X as the context (1-2 sentences).
-%   P2 Cooling problem: low allowable component temperature -> small temperature
-%      difference to ambient air -> large cooling mass flow -> ram-air ducts -> drag
-%      (give the number), and the Meredith effect cannot recover much at this low
-%      temperature difference.
-%   P3 Where to put the inlet: options compared in the literature (wing leading
-%      edge, nacelle scoop behind the propeller, surface coolers) and why the nacelle
-%      behind the propeller is attractive (higher total pressure) but also brings
-%      distortion, swirl and unsteadiness.
-%   P4 State of the art by fidelity: experiments (Katz, Chapman, Hancock), steady
-%      RANS / actuator disk with wing (Keller, Schmidt, Dissel), blade-resolved URANS
-%      without wing (Ren & Liu, Zheng, Zhou, Zhao) -> this sets up the gap paragraph.
-% Your current sentences already cover P1, P2 and part of P3; P4 is still missing.
-% ---------------------------------------------------------------------
-% [Claude] Overstated: Wolleswinkel et al. (2024) argue that achievable battery-electric
-% range has been underestimated and design a 90-seater with ~800 km useful range
-% (de Vries et al. 2024). "Do not" is too absolute; "have a much shorter range,
-% which is very sensitive to aerodynamic efficiency" is what the sources support.
-Fuel-powered aircraft have sufficient range to fly regional routes without problem. Current battery-electric aircraft are expected to have a much shorter range that remains very sensitive to aerodynamic efficiency. \citep{wolleswinkelNewPerspectiveBatteryElectric2024,devriesNewPerspectiveBatteryElectric2024}.
-% [Claude] Not supported as written: no source in your matrix calls drag reduction "the
-% most important factor". Wolleswinkel et al. (2024) show range depends on battery
-% energy density, energy-mass fraction and L/D; L/D enters linearly, which is why drag
-% reduction pays off directly (your own gap note on that row). AnDREA itself needs a
-% project reference (grant page or project description); it isn't in your Zotero.
-To improve the aerodynamic efficiency (and thus the range) of the designs, the AnDREA (Aerodynamic Drag Reduction for Electric Aircraft) project was created. \citep{wolleswinkelNewPerspectiveBatteryElectric2024}.
-% [Claude] Needs the same AnDREA project reference (not in Zotero).
-This project focusses on the integration of the wing, propeller, nacelle, and heat exchanger.
-% [Claude] Physics correct (Q = m cp dT, so a small dT needs a large mass flow), but the
-% wording is off: the relevant difference is between the cooling air and the coolant /
-% component temperature limit, not "the air in the duct and batteries". Kellermann et
-% al. (2020): component temperature dominates the TMS penalty. Note that Giuffre et al.
-% (2025) cool the E9X battery with a vapour-compression cycle, which raises the
-% rejection temperature at the cost of compressor power; the motors/inverters use a
-% liquid loop. "Batteries" alone undersells the heat sources.
-At the same time, the need for cooling the batteries requires the addition of large cooling ducts, as large mass flow is required to compensate for the relatively small difference between the air in the duct and the component temperature limit. \citep{kellermannDesignOptimizationRam2020,giuffreThermalManagementSystem2025}.
-% [Claude] Size of the drag, from your matrix:
-%   - Keller et al. (E9X itself): nacelles alone add dCD = 0.0006; with the heat-exchanger
-%     ducts 0.0020; cruise L/D 23.2 -> 22.7 from the heat-exchanger internal drag.
-%   - Katz et al. 1982 (Cooling Air Inlet ...): cooling drag ~13% of total drag for
-%     typical general-aviation aircraft (piston engines, so an upper reference).
-%   - Schmidt et al. (FAME): two empty ducts add dCD = 0.0033 to an isolated nacelle.
-% Keller is the strongest source because it is the E9X; quote its numbers in the text.
-The engine nacelle alone adds 6 drag counts, but the cooling drag associated with the cooling ducts increases this to 20 drag counts \citep{kellerAerodynamicAssessmentPropellerDriven,katzCoolingAirInlet1982}.
-% [Claude] "Current state of the art placing them on the nacelle" overclaims: the
-% literature has no consensus. Keus (2026) compared a wing leading-edge inlet with a
-% nacelle scoop and found the scoop gives better aligned, less distorted flow but no
-% overall winner (drag not modelled); Maho (2025) studied a wing-integrated duct;
-% Stumpp et al. (2026) a surface cooler. The E9X (Keller et al.) and FAME (Schmidt et
-% al.) designs do put the inlets on the nacelle behind the propeller. Suggest "several
-% recent designs place them ...".
-Research has been performed on the location of the inlet of such cooling ducts, with several recent designs placing scoop inlets on the nacelle in the slipstream of the propeller \citep{zotero-item-82,kellerAerodynamicAssessmentPropellerDriven,schmidtCFDStudiesAllelectric}.
-% [Claude] Partly supported, and only one side of a trade-off. Katz et al. (1982, Effect
-% of Propeller ...): with the propeller on, drag falls with increasing cooling mass flow,
-% attributed to a thinner boundary layer behind the nacelle front. But ingesting the
-% spinner/nacelle boundary layer lowers the inlet's own recovery: Hancock et al. (1986)
-% gained ~4% recovery with a boundary-layer diverter, and Atalayer et al. (2017) blame
-% the thick hub boundary layer for the take-off recovery drop. Also, ingestion comes
-% from the scoop shape (no diverter), not from the placement in the slipstream itself.
-% The "new, thinner boundary layer" downstream is your inference from Katz.
-With the propeller on, drag falls with increasing mass flow. caused by the ingestion of the boundary layer, which lowers the total pressure recovery of the inlet, but creates a thinner boundary layer with less nacelle-wing drag outside of the inlet. \citep{katzEffectPropellerEngine1982}.
-% [Claude] Supported, but add the bookkeeping and the cost. Recovery referenced to the
-% freestream rises: Katz et al. (1982) +5% cruise / +20% climb (mainly less internal
-% separation), Ren & Liu (2021) +1-2.5%, Zheng et al. (2025) +0.3%. At the same time
-% distortion rises (Zheng: DC60 +40-51%; Ren & Liu: +1-12%) and the inlet's own losses
-% grow (Zhao et al. 2024: loss coefficient almost x3). Atalayer et al. (2017): an inlet
-% in the hub region gains little total pressure at take-off. So "propeller work raises
-% the captured total pressure" is right; "the duct performs better" is not automatic.
-Additionally, the propeller can aid the total pressure recovery of the duct as it causes an increase in total pressure compared to the freestream at the cost of increased flow distortion in the inlet. \citep{katzEffectPropellerEngine1982,renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025}.
+Fuel-powered aircraft have sufficient range to fly regional routes without problem. Current battery-electric aircraft are expected to have a much shorter range that remains very sensitive to aerodynamic efficiency \citep{wolleswinkelNewPerspectiveBatteryElectric2024,devriesNewPerspectiveBatteryElectric2024}.
+To improve the aerodynamic efficiency (and thus the range) of the designs, the AnDREA (Aerodynamic Drag Reduction for Electric Aircraft) project was created \citep{NieuweSelectieProjecten}.
+This project focusses on the integration of the wing, propeller, nacelle, and heat exchanger \citep{NieuweSelectieProjecten}.
+At the same time, the need for cooling the batteries requires the addition of large cooling ducts, as large mass flow is required to compensate for the relatively small difference between the air in the duct and the component temperature limit \citep{kellermannDesignOptimizationRam2020,giuffreThermalManagementSystem2025}.
+For the E9X, the nacelles alone add 6 drag counts, but the cooling ducts increase this to 20 drag counts, lowering the cruise lift-to-drag ratio from 23.2 to 22.7 \citep{kellerAerodynamicAssessmentPropellerDriven}.
+For piston-engine general aviation aircraft, cooling drag was estimated at about 13\% of the total aircraft drag \citep{katzCoolingAirInlet1982}.
 
 \prompt{State of the art, per theme: propeller--wing interaction; inlet in a propeller slipstream; cooling-duct and heat-exchanger aerodynamics; high-lift and flap interaction; numerical methods (fidelity, turbulence models, cost).}
+Research has been performed on the location of the inlet of such cooling ducts, with several recent designs placing scoop inlets on the nacelle in the slipstream of the propeller \citep{kellerAerodynamicAssessmentPropellerDriven,schmidtCFDStudiesAllelectric}.
+The propeller can aid the total pressure recovery of the duct as it causes an increase in total pressure compared to the freestream, at the cost of increased flow distortion in the inlet.
+In wind-tunnel tests the propeller raised the pressure recovery of a cooling inlet by 5\% in cruise and 20\% in climb \citep{katzEffectPropellerEngine1982}.
+In simulations of a turboprop S-duct intake, the propeller raised the recovery by 1--2.5\% and the distortion coefficient DC(60) by 1--12\% \citep{renInfluencePropellerSlipstream2021}, and for a bifurcated turboprop inlet a higher propeller loading (blade pitch or rotational speed) raised the recovery by only 0.3\% but DC(60) by 40--51\% \citep{zhengInvestigationPerformanceBifurcated2025}.
+With the propeller on, drag falls with increasing mass flow \citep{katzEffectPropellerEngine1982}.
+This is caused by the ingestion of the boundary layer, which lowers the total pressure recovery of the inlet, but creates a thinner boundary layer with less nacelle--wing drag outside of the inlet \citep{katzEffectPropellerEngine1982}.
+On a twin-scoop turboprop inlet, a boundary-layer diverter raised the recovery by about 4\% \citep{19900000695}.
+% [Claude] Still open: the state of the art by fidelity (experiments; steady RANS /
+% actuator disk with wing; blade-resolved URANS without wing), which sets up the gap.
+
 \prompt{Research gap: one sentence stating the gap, evidence that it exists (what the closest papers simplify), and which part of it this project addresses.}
 
 % =====================================================================
