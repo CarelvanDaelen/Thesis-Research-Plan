@@ -85,8 +85,8 @@ In simulations of a turboprop S-duct intake, the propeller raised the recovery b
 % boundary layer does lower the inlet recovery: on a twin-scoop turboprop inlet, a
 % boundary-layer diverter raised it by about 4\% \citep{19900000695}."
 With the propeller on, drag falls with increasing mass flow \citep{katzEffectPropellerEngine1982}.
-This is caused by the ingestion of the boundary layer, which lowers the total pressure recovery of the inlet, but creates a thinner boundary layer with less nacelle--wing drag outside of the inlet \citep{katzEffectPropellerEngine1982}.
-On a twin-scoop turboprop inlet, a boundary-layer diverter raised the recovery by about 4\% \citep{19900000695}.
+This is caused by a reduction in spillage at the nacelle front, which a thinner boundary layer and less separation at the nacelle--wing junction \citep{katzEffectPropellerEngine1982}.
+Ingesting the boundary later lowers the inlet recovery, but on a twin-scoop turboprop inlet, a boundary-layer diverter raised the recovery by about 4\% \citep{19900000695}.
 
 % [Claude] Intro sentence: "do not overlap" is too strong (Atalayer has a propeller
 % intake AND a wing; Katz has propeller, inlet, outlet and wing, but time-averaged).
@@ -94,7 +94,7 @@ On a twin-scoop turboprop inlet, a boundary-layer diverter raised the recovery b
 % Suggested: "Research on this subject falls into three largely separate groups,
 % none of which combines a resolved, rotating propeller with an inlet, an outlet and
 % a wing."
-Recent research into the subject can be split up into groups that do not overlap.
+Research on this subject can be split up into three largely separate groups, none of which combine a resolved, rotating propeller with an inlet, an outlet and a wing.
 % [Claude] Group 1. "Internal flow is studied" and "often no external geometry" don't
 % hold for most of them: Keller and Keus model only the external flow with the inlet as
 % a mass-flow boundary (no internal flow, no outlet); Katz, Maho, Atalayer, Dissel and
@@ -106,7 +106,7 @@ Recent research into the subject can be split up into groups that do not overlap
 % out; the wind-tunnel tests report only time-averaged data."
 % Atalayer is an engine S-duct intake, not a cooling inlet: it fits group 2 better
 % (steady actuator disk, but with a wing), which also weakens group 2's "no wing".
-The first group contains cooling-inlet/duct studies, where the internal flow is studied, often without a blade-resolved propeller, mostly steady and often no external geometry \citep{kellerAerodynamicAssessmentPropellerDriven,giuffreThermalManagementSystem2025,mahoAerodynamicsWingIntegratedRamAir,beltramePreliminaryDesignAerospacegrade2025,katzCoolingAirInlet1982,katzEffectPropellerEngine1982,disselBalanceDragWhen,schmidtCFDStudiesAllelectric}.
+The first group studies cooling inlets and duct, often installed on a nacelle and wing, but simplifies the propeller into a steady actuator disk or leaves it out entirely. Windtunnel data for this group only presents time-averaged data. \citep{kellerAerodynamicAssessmentPropellerDriven,giuffreThermalManagementSystem2025,mahoAerodynamicsWingIntegratedRamAir,beltramePreliminaryDesignAerospacegrade2025,katzCoolingAirInlet1982,katzEffectPropellerEngine1982,disselBalanceDragWhen,schmidtCFDStudiesAllelectric}.
 % [Claude] Group 2. Correct for Ren & Liu, Zheng, Ruiz-Calavera, Zhou and Zhao: no
 % wing, no outlet (the duct ends in a boundary). "Do not model cooling flow" is vague:
 % they do model internal flow, but of engine intakes at high mass-flow ratio. Also
@@ -116,20 +116,24 @@ The first group contains cooling-inlet/duct studies, where the internal flow is 
 % resolved, rotating blades, but without a wing or an outlet, and at the high
 % mass-flow ratio of an engine intake rather than a cooling inlet."
 % If you move Atalayer here: "... mostly without a wing" and cite both Atalayer papers.
-The second group consists of propeller-inlet studies, where the effect of the propeller on an inlet is modelled \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025,ruiz-calaveraPoweredModelWind2010,zotero-item-181,zhaoResearchAerodynamicInfluence2024}.
-These studies do not model the effect on the wing, do not model cooling flow and do not model outlets.
+The second group models propeller-inlet interactions, with resolved, rotating blades, for high mass-flow ratio engine intakes, rather than cooling inlets. This group models configurations without a wing. \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025,ruiz-calaveraPoweredModelWind2010,zotero-item-181,zhaoResearchAerodynamicInfluence2024}.
+
 % [Claude] Group 3. "The complete external flow" overclaims: Thom & Duraisamy feed
 % the wing a pre-computed, inviscid propeller wake; Stokkermans is a wingtip-mounted
 % propeller (no inboard nacelle-wing junction); Duivenvoorden is mainly experimental.
 % Suggested: "The third group resolves the propeller--wing(--flap) interaction,
 % several with blade-resolved URANS validated against experiments, but without any
 % inlet or duct."
-The third group is the propeller-wing-nacelle studies, which model the complete external flow, missing the effect of inlets or ducts completely \citep{stokkermansAerodynamicsPropellersInteraction2020,thomComputationalInvestigationUnsteadiness2013,UnsteadyCFDSimulations,plijterAerodynamicInteractionEffects,duivenvoordenAerodynamicPhenomenaPropellerWingFlap}.
+The third group studies propeller--wing(--flap) interactions, several with blade-resolved URANS validated against experiments, but without any inlets or ducts. \citep{stokkermansAerodynamicsPropellersInteraction2020,thomComputationalInvestigationUnsteadiness2013,UnsteadyCFDSimulations,plijterAerodynamicInteractionEffects,duivenvoordenAerodynamicPhenomenaPropellerWingFlap}.
 % [Claude] Then add the closest precedent before the gap: Dissel (propeller-nacelle-
 % wing with a cooling duct, steady RANS + actuator disk, cruise only; found no swirl
 % effect and recommends higher-loading conditions). That sentence sets up your gap.
 
+The closest precedent that covers all three groups is Dissel, where a propeller-nacelle-wing configuration with a cooling duct is modelled using steady RANS and an actuator disk. Cruise was the only flight condition modelled in this paper and at cruise Dissel found no swirl effect, so high-lift conditions were recommended.
+
 \prompt{Research gap: one sentence stating the gap, evidence that it exists (what the closest papers simplify), and which part of it this project addresses.}
+
+To my knowledge, no study has simulated the effect of an unsteady, blade-resolved propeller slipstream on a cooling inlet and outlet with the wing, nacelle and flap present, though several recent papers have explicitly recommended it
 
 % =====================================================================
 \section{Research Questions}
