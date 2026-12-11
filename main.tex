@@ -61,79 +61,34 @@
 \section{Introduction and Relevance of the Project}
 \prompt{Template: introduce the general area and its relevance to society, science or industry; describe the state of the art for your specific topic only, with references and your own assessment of the evidence; identify the research gaps and make clear which ones you focus on.}
 \prompt{Relevance: why drag matters more for battery-electric range; why electric aircraft need relatively large cooling inlets (low $\Delta T$); size of cooling drag; Meredith effect at low $\Delta T$; why the inlet sits on the nacelle in the slipstream; AnDREA and the E9X.}
-Fuel-powered aircraft have sufficient range to fly regional routes without problem. Current battery-electric aircraft are expected to have a much shorter range that remains very sensitive to aerodynamic efficiency \citep{wolleswinkelNewPerspectiveBatteryElectric2024,devriesNewPerspectiveBatteryElectric2024}.
-To improve the aerodynamic efficiency (and thus the range) of the designs, the AnDREA (Aerodynamic Drag Reduction for Electric Aircraft) project was created \citep{rvoAndrea2025}.
-This project focusses on the integration of the wing, propeller, nacelle, and heat exchanger \citep{rvoAndrea2025}.
-At the same time, the need for cooling the batteries requires the addition of large cooling ducts, as large mass flow is required to compensate for the relatively small difference between the air in the duct and the component temperature limit \citep{kellermannDesignOptimizationRam2020,giuffreThermalManagementSystem2025}.
-For the E9X, the nacelles alone add 6 drag counts, but the cooling ducts increase this to 20 drag counts, lowering the cruise lift-to-drag ratio from 23.2 to 22.7 \citep{kellerAerodynamicAssessmentPropellerDriven}.
+Fuel-powered aircraft can fly regional routes without range limitations, whereas battery-electric aircraft are expected to have a much shorter range that is very sensitive to aerodynamic efficiency \citep{wolleswinkelNewPerspectiveBatteryElectric2024,devriesNewPerspectiveBatteryElectric2024}.
+The AnDREA (Aerodynamic Drag Reduction for Electric Aircraft) project was set up to improve this aerodynamic efficiency, and thus the range, by integrating the wing, propeller, nacelle and heat exchanger into one design \citep{rvoAndrea2025}.
+Cooling is a key part of this integration: the batteries and electric powertrain need large cooling ducts, because the small difference between the temperature of the cooling air and the component temperature limit requires a large mass flow \citep{kellermannDesignOptimizationRam2020,giuffreThermalManagementSystem2025}.
+These ducts add considerable drag. For the E9X, the nacelles alone add 6 drag counts, but the cooling ducts increase this to 20 drag counts, lowering the cruise lift-to-drag ratio from 23.2 to 22.7 \citep{kellerAerodynamicAssessmentPropellerDriven}.
 For piston-engine general aviation aircraft, cooling drag was estimated at about 13\% of the total aircraft drag \citep{katzCoolingAirInlet1982}.
 
 \prompt{State of the art, per theme: propeller--wing interaction; inlet in a propeller slipstream; cooling-duct and heat-exchanger aerodynamics; high-lift and flap interaction; numerical methods (fidelity, turbulence models, cost).}
-Research has been performed on the location of the inlet of such cooling ducts, with several recent designs placing scoop inlets on the nacelle in the slipstream of the propeller \citep{kellerAerodynamicAssessmentPropellerDriven,schmidtCFDStudiesAllelectric}.
-The propeller can aid the total pressure recovery of the duct as it causes an increase in total pressure compared to the freestream, at the cost of increased flow distortion in the inlet.
-In wind-tunnel tests the propeller raised the pressure recovery of a cooling inlet by 5\% in cruise and 20\% in climb \citep{katzEffectPropellerEngine1982}.
-In simulations of a turboprop S-duct intake, the propeller raised the recovery by 1--2.5\% and the distortion coefficient DC(60) by 1--12\% \citep{renInfluencePropellerSlipstream2021}, and for a bifurcated turboprop inlet a higher propeller loading (blade pitch or rotational speed) raised the recovery by only 0.3\% but DC(60) by 40--51\% \citep{zhengInvestigationPerformanceBifurcated2025}.
-% [Claude] Check against Katz (1982b): your matrix notes give a different mechanism.
-% Katz attribute the drag drop at higher mass flow to LESS SPILLAGE at the blunt
-% nacelle front (spillage thickens the boundary layer and separates it at the
-% nacelle-wing fairing), not to boundary-layer ingestion. The recovery loss in Katz
-% comes from internal separation at high mass flow, not from ingesting the boundary
-% layer; the ingestion-recovery link is Hancock's (next sentence).
-% Suggested: "With the propeller on, drag falls with increasing cooling mass flow,
-% because less spillage at the nacelle front leaves a thinner boundary layer and less
-% separation at the nacelle--wing junction \citep{katz...b}. Ingesting the nacelle
-% boundary layer does lower the inlet recovery: on a twin-scoop turboprop inlet, a
-% boundary-layer diverter raised it by about 4\% \citep{19900000695}."
-With the propeller on, drag falls with increasing mass flow \citep{katzEffectPropellerEngine1982}.
-This is caused by a reduction in spillage at the nacelle front, which a thinner boundary layer and less separation at the nacelle--wing junction \citep{katzEffectPropellerEngine1982}.
-Ingesting the boundary later lowers the inlet recovery, but on a twin-scoop turboprop inlet, a boundary-layer diverter raised the recovery by about 4\% \citep{19900000695}.
+Several recent designs place scoop inlets on the nacelle, in the slipstream of the propeller \citep{kellerAerodynamicAssessmentPropellerDriven,schmidtCFDStudiesAllelectric}.
+The propeller raises the total pressure in front of the inlet compared to the freestream, which can improve the total pressure recovery of the duct, but at the cost of increased flow distortion.
+In wind-tunnel tests, the propeller raised the pressure recovery of a cooling inlet by 5\% in cruise and 20\% in climb \citep{katzEffectPropellerEngine1982}.
+In simulations of a turboprop S-duct intake, the propeller raised the recovery by 1--2.5\% and the distortion coefficient DC(60) by 1--12\% \citep{renInfluencePropellerSlipstream2021}. For a bifurcated turboprop inlet, a higher propeller loading (blade pitch or rotational speed) raised the recovery by only 0.3\%, but DC(60) by 40--51\% \citep{zhengInvestigationPerformanceBifurcated2025}.
+With the propeller on, drag falls with increasing cooling mass flow, because less spillage at the nacelle front leaves a thinner boundary layer and less separation at the nacelle--wing junction \citep{katzEffectPropellerEngine1982}.
+Ingesting the nacelle boundary layer, on the other hand, lowers the inlet recovery: on a twin-scoop turboprop inlet, a boundary-layer diverter raised the recovery by about 4\% \citep{19900000695}.
 
-% [Claude] Intro sentence: "do not overlap" is too strong (Atalayer has a propeller
-% intake AND a wing; Katz has propeller, inlet, outlet and wing, but time-averaged).
-% "Recent" doesn't fit Chapman 1945 / Katz 1982.
-% Suggested: "Research on this subject falls into three largely separate groups,
-% none of which combines a resolved, rotating propeller with an inlet, an outlet and
-% a wing."
-Research on this subject can be split up into three largely separate groups, none of which combine a resolved, rotating propeller with an inlet, an outlet and a wing.
-% [Claude] Group 1. "Internal flow is studied" and "often no external geometry" don't
-% hold for most of them: Keller and Keus model only the external flow with the inlet as
-% a mass-flow boundary (no internal flow, no outlet); Katz, Maho, Atalayer, Dissel and
-% Schmidt all include a wing. Only Beltrame (2D internal duct) and Giuffre (0D system
-% model) have no external geometry. What they DO share: the propeller is a steady
-% actuator disk or absent, and the tests are time-averaged (Katz).
-% Suggested: "The first group studies cooling inlets and ducts, often installed on a
-% nacelle and wing, but represents the propeller as a steady actuator disk or leaves it
-% out; the wind-tunnel tests report only time-averaged data."
-% Atalayer is an engine S-duct intake, not a cooling inlet: it fits group 2 better
-% (steady actuator disk, but with a wing), which also weakens group 2's "no wing".
-The first group studies cooling inlets and duct, often installed on a nacelle and wing, but simplifies the propeller into a steady actuator disk or leaves it out entirely. Windtunnel data for this group only presents time-averaged data. \citep{kellerAerodynamicAssessmentPropellerDriven,giuffreThermalManagementSystem2025,mahoAerodynamicsWingIntegratedRamAir,beltramePreliminaryDesignAerospacegrade2025,katzCoolingAirInlet1982,katzEffectPropellerEngine1982,disselBalanceDragWhen,schmidtCFDStudiesAllelectric}.
-% [Claude] Group 2. Correct for Ren & Liu, Zheng, Ruiz-Calavera, Zhou and Zhao: no
-% wing, no outlet (the duct ends in a boundary). "Do not model cooling flow" is vague:
-% they do model internal flow, but of engine intakes at high mass-flow ratio. Also
-% mention their strength, since it is what group 1 lacks: resolved, rotating blades
-% (URANS / sliding mesh).
-% Suggested: "The second group studies engine intakes behind a propeller with
-% resolved, rotating blades, but without a wing or an outlet, and at the high
-% mass-flow ratio of an engine intake rather than a cooling inlet."
-% If you move Atalayer here: "... mostly without a wing" and cite both Atalayer papers.
-The second group models propeller-inlet interactions, with resolved, rotating blades, for high mass-flow ratio engine intakes, rather than cooling inlets. This group models configurations without a wing. \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025,ruiz-calaveraPoweredModelWind2010,zotero-item-181,zhaoResearchAerodynamicInfluence2024}.
-
-% [Claude] Group 3. "The complete external flow" overclaims: Thom & Duraisamy feed
-% the wing a pre-computed, inviscid propeller wake; Stokkermans is a wingtip-mounted
-% propeller (no inboard nacelle-wing junction); Duivenvoorden is mainly experimental.
-% Suggested: "The third group resolves the propeller--wing(--flap) interaction,
-% several with blade-resolved URANS validated against experiments, but without any
-% inlet or duct."
-The third group studies propeller--wing(--flap) interactions, several with blade-resolved URANS validated against experiments, but without any inlets or ducts. \citep{stokkermansAerodynamicsPropellersInteraction2020,thomComputationalInvestigationUnsteadiness2013,UnsteadyCFDSimulations,plijterAerodynamicInteractionEffects,duivenvoordenAerodynamicPhenomenaPropellerWingFlap}.
-% [Claude] Then add the closest precedent before the gap: Dissel (propeller-nacelle-
-% wing with a cooling duct, steady RANS + actuator disk, cruise only; found no swirl
-% effect and recommends higher-loading conditions). That sentence sets up your gap.
-
-The closest precedent that covers all three groups is Dissel, where a propeller-nacelle-wing configuration with a cooling duct is modelled using steady RANS and an actuator disk. Cruise was the only flight condition modelled in this paper and at cruise Dissel found no swirl effect, so high-lift conditions were recommended.
+Research on this subject falls into three largely separate groups, none of which combines a resolved, rotating propeller with an inlet, an outlet and a wing.
+The first group studies cooling inlets and ducts, and in one case a turboprop intake, often installed on a nacelle and wing, but represents the propeller as a steady actuator disk or leaves it out entirely \citep{kellerAerodynamicAssessmentPropellerDriven,keusWingIntegratedCoolingInlets2026,giuffreThermalManagementSystem2025,mahoAerodynamicsWingIntegratedRamAir2025,beltramePreliminaryDesignAerospacegrade2025,disselBalanceDragWhen,schmidtCFDStudiesAllelectric,atalayerAerodynamicInvestigationSduct2017}.
+The wind-tunnel tests in this group only report time-averaged data \citep{katzCoolingAirInlet1982,katzEffectPropellerEngine1982}.
+The second group models propeller--inlet interaction with resolved, rotating blades, but for engine intakes at a high mass-flow ratio rather than cooling inlets, and without a wing or an outlet \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025,ruiz-calaveraPoweredModelWind2010,zhouAerodynamicPerformanceInfluence2019,zhaoResearchAerodynamicInfluence2024}.
+The third group studies propeller--wing(--flap) interaction, several studies with blade-resolved URANS validated against experiments, but without any inlet or duct \citep{stokkermansAerodynamicsPropellersInteraction2020,thomComputationalInvestigationUnsteadiness2013,sturmerUnsteadyCFDSimulations2006,plijterAerodynamicInteractionEffects2023,duivenvoordenAerodynamicPhenomenaPropellerWingFlap2025}.
+The study that comes closest to combining the three groups modelled a propeller--nacelle--wing configuration with a cooling duct, using steady RANS and an actuator disk \citep{disselBalanceDragWhen}.
+It only considered cruise, where no swirl effect on the duct was found, and recommended studying the inlet at higher propeller loading, such as take-off and climb.
 
 \prompt{Research gap: one sentence stating the gap, evidence that it exists (what the closest papers simplify), and which part of it this project addresses.}
-
-To my knowledge, no study has simulated the effect of an unsteady, blade-resolved propeller slipstream on a cooling inlet and outlet with the wing, nacelle and flap present, though several recent papers have explicitly recommended it
+To my knowledge, no study has simulated the effect of an unsteady, blade-resolved propeller slipstream on a cooling inlet and outlet with the wing, nacelle and flap present, although several recent studies explicitly recommend it \citep{keusWingIntegratedCoolingInlets2026,mahoAerodynamicsWingIntegratedRamAir2025,disselBalanceDragWhen,duivenvoordenAerodynamicPhenomenaPropellerWingFlap2025,atalayerAerodynamicInvestigationSduct2017}.
+% [Claude] Optional scope sentence for the prescribed mass flow (see chat):
+% "This project addresses the interaction at a prescribed cooling mass flow, as set by
+% an actively controlled cooling system, so it quantifies the pressure rise this system
+% must supply rather than the mass flow a passive duct would draw."
 
 % =====================================================================
 \section{Research Questions}
