@@ -97,11 +97,15 @@ To my knowledge, no study has simulated the effect of an unsteady, blade-resolve
 
 \prompt{Decide first: direction of interaction, independent variables (duct, condition, thrust, cooling mass flow), dependent variables, and whether unsteadiness is part of the question.}
 
+How do a blade resolved propeller slipstream, and a nacelle-mounted cooling duct inlet and outlet on a nacelle-wing-flap configuration interact at a prescribed cooling mass flow? How do the interactions differ between take-off and cruise condition?
+
+
 \textbf{Sub-questions}
 \begin{enumerate}[label=\arabic*.]
-  \item \fillin{Sub-question 1, with the gap it is anchored to.}
-  \item \fillin{Sub-question 2.}
-  \item \fillin{Sub-question 3 (2--4 in total).}
+  \item How, and by how much, does the propeller slipstream change the time-average and unsteady inlet flow and the required pressure rise for the cooling duct?
+  \item How does the presence of the inlet and outlet change the flow over the nacelle-wing-flap configuration and how much are the lift and drag of the configuration changed.
+  \item How are the interactions and their effect on lift, drag and required pressure rise different between take-off and cruise conditions.
+  \item Optional: How sensitive are these results to changes in the cooling mass flow?
 \end{enumerate}
 
 % =====================================================================
@@ -110,6 +114,16 @@ To my knowledge, no study has simulated the effect of an unsteady, blade-resolve
 
 \subsection{Simulation approach and set-up}
 \prompt{Geometry and configurations (which duct first, cruise and high-lift); propeller representation (resolved blades on a sliding mesh vs actuator methods); turbulence model and corrections (k-$\omega$ SST vs Spalart--Allmaras); transition; mesh strategy and y+ target; domain (free air vs tunnel walls, half model); heat-exchanger boundary condition; time step and periodic convergence. Justify each choice with a source or trade-off, consistent with the simulation configuration register.}
+
+The questions will be answered using a CAD model of Elysian's wind tunnel geometry, which includes propeller, wing, nacelle, flap and duct. This geometry will be modified into configurations with no propeller and no duct for validation purposes. Additionally, the TUD-PWF geometry will be modelled and compared to Duivenvoorden's wind tunnel data to provide validation of the turbulence model and its corrections. The propeller will be represented as resolved blades to capture the flow at the root of the propeller blades that interacts with the duct inlet. 
+
+The simulation will be performed using the Spalart-Allmaras turbulence model. Corrections are applied, including improvements near curvature and large pressure gradients, corrections for vortex core dissipation and a transition model to match the transitional behaviour at a low wind tunnel Reynolds number.
+
+MESH y+ and DOMAIN
+
+The heat exchanger will be modelled using a tool developed by Elysian. The duct inlet and outlet will be simulated to catch the effects of the flow. The middle of the duct will be replaced by boundary conditions that set the mass flow, which is connected to Elysian's tool.
+
+The time step will be in the range of 1 to 2 degrees per step, as is found in the literature (cite sources!). If a larger time step resolves to the same results, this will be used. After a number of rotations, the effect of the propeller is expected to become periodic, at which point the flow will be converged.
 
 \subsection{Verification and validation}
 \prompt{Mesh and time-step independence (e.g.\ GCI); validation in building blocks (isolated propeller, propeller--wing, duct) with public experimental data, since AnDREA wind-tunnel data comes after the thesis; acceptable agreement per quantity.}
