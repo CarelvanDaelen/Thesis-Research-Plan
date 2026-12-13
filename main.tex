@@ -66,7 +66,7 @@ Fuel-powered aircraft can fly regional routes without range limitations, whereas
 The AnDREA (Aerodynamic Drag Reduction for Electric Aircraft) project was set up to improve this aerodynamic efficiency, and thus the range, by integrating the wing, propeller, nacelle and heat exchanger into one design \citep{rvoAndrea2025}.
 Cooling is a key part of this integration: the batteries and electric powertrain need large cooling ducts, because the small difference between the temperature of the cooling air and the component temperature limit requires a large mass flow \citep{kellermannDesignOptimizationRam2020,giuffreThermalManagementSystem2025}.
 These ducts add considerable drag. For the E9X, the nacelles alone add 6 drag counts, but the cooling ducts increase this to 20 drag counts, lowering the cruise lift-to-drag ratio from 23.2 to 22.7 \citep{kellerAerodynamicAssessmentPropellerDriven}.
-For piston-engine general aviation aircraft, cooling drag was estimated at about 13\% of the total aircraft drag \citep{katzCoolingAirInlet1982}.
+For piston-engine general aviation aircraft, cooling drag was estimated at 13\% of the total aircraft drag \citep{katzCoolingAirInlet1982}.
 
 % \prompt{State of the art, per theme: propeller--wing interaction; inlet in a propeller slipstream; cooling-duct and heat-exchanger aerodynamics; high-lift and flap interaction; numerical methods (fidelity, turbulence models, cost).}
 Several recent designs place scoop inlets on the nacelle, in the slipstream of the propeller \citep{kellerAerodynamicAssessmentPropellerDriven,schmidtCFDStudiesAllelectric}.
@@ -97,14 +97,14 @@ To my knowledge, no study has simulated the effect of an unsteady, blade-resolve
 
 \prompt{Decide first: direction of interaction, independent variables (duct, condition, thrust, cooling mass flow), dependent variables, and whether unsteadiness is part of the question.}
 
-How do a blade resolved propeller slipstream, and a nacelle-mounted cooling duct inlet and outlet on a nacelle-wing-flap configuration interact at a prescribed cooling mass flow? How do the interactions differ between take-off and cruise condition?
+How do a blade-resolved propeller slipstream and a nacelle-mounted cooling duct inlet and outlet on a nacelle-wing-flap configuration interact at a prescribed cooling mass flow? How do the interactions differ between take-off and cruise conditions?
 
 
 \textbf{Sub-questions}
 \begin{enumerate}[label=\arabic*.]
-  \item How, and by how much, does the propeller slipstream change the time-average and unsteady inlet flow and the required pressure rise for the cooling duct?
-  \item How does the presence of the inlet and outlet change the flow over the nacelle-wing-flap configuration and how much are the lift and drag of the configuration changed.
-  \item How are the interactions and their effect on lift, drag and required pressure rise different between take-off and cruise conditions.
+  \item How, and by how much, does the propeller slipstream change the time-averaged and unsteady inlet flow and the required pressure rise for the cooling duct?
+  \item How does the presence of the inlet and outlet change the flow over the nacelle-wing-flap configuration and how much are the lift and drag of the configuration changed?
+  \item How are the interactions and their effect on lift, drag and required pressure rise different between take-off and cruise conditions?
   \item Optional: How sensitive are these results to changes in the cooling mass flow?
 \end{enumerate}
 
@@ -115,17 +115,17 @@ How do a blade resolved propeller slipstream, and a nacelle-mounted cooling duct
 \subsection{Simulation approach and set-up}
 \prompt{Geometry and configurations (which duct first, cruise and high-lift); propeller representation (resolved blades on a sliding mesh vs actuator methods); turbulence model and corrections (k-$\omega$ SST vs Spalart--Allmaras); transition; mesh strategy and y+ target; domain (free air vs tunnel walls, half model); heat-exchanger boundary condition; time step and periodic convergence. Justify each choice with a source or trade-off, consistent with the simulation configuration register.}
 
-The questions will be answered using a CAD model of Elysian's wind tunnel geometry, which includes propeller, wing, nacelle, flap and duct. This geometry will be modified into configurations with no propeller and no duct for validation purposes. Additionally, the TUD-PWF geometry will be modelled and compared to Duivenvoorden's wind tunnel data \citep{duivenvoordenExperimentalInvestigationAerodynamic2022,duivenvoordenAerodynamicPhenomenaPropellerWingFlap2025} to validate the turbulence model and its corrections. The geometry will be modelled in cruise and take-off configurations, based on the design conditions Elysian sets for the aircraft.
+The questions will be answered using a CAD model of Elysian's wind tunnel geometry, which includes propeller, wing, nacelle, flap and S-duct. This geometry will be modified into configurations with no propeller and no duct to isolate the interaction effects. Additionally, the TUD-PWF geometry will be modelled and compared to Duivenvoorden's time-averaged wind tunnel data \citep{duivenvoordenExperimentalInvestigationAerodynamic2022,duivenvoordenAerodynamicPhenomenaPropellerWingFlap2025} to validate the turbulence model and its corrections for the time-averaged results. The geometry will be modelled in cruise and take-off configurations, based on the design conditions Elysian sets for the aircraft.
 
 The simulations will be performed using URANS in Ansys Fluent, as the unsteady interactions between the propeller and duct need to be captured to answer the research questions. For this reason, the propeller has to be represented as resolved blades to capture the flow at the root of the propeller blades that interacts with the duct inlet \citep{stokkermansValidationComparisonRANS2018,stokkermansAerodynamicsPropellersInteraction2020}. 
 
-The simulation will be performed using the Spalart-Allmaras turbulence model. Corrections will be applied, including improvements near curvature and large pressure gradients \citep{arefComputationalStudyPropeller2018}, a correction for vortex core dissipation \citep{stokkermansValidationComparisonRANS2018} and a transition model to match the transitional behaviour at the low wind tunnel Reynolds number.
+The simulation will be performed using the SST k-omega turbulence model. Corrections will be applied, including improvements near curvature and large pressure gradients \citep{arefComputationalStudyPropeller2018}, a correction for vortex core dissipation \citep{stokkermansValidationComparisonRANS2018} and a transition model to match the transitional behaviour at the low wind tunnel Reynolds number.
 
-MESH y+ and DOMAIN
+The meshing strategy is based on similar simulations from literature.
 
-The heat exchanger will be modelled using a tool developed by Elysian. The duct inlet and outlet will be simulated to capture their effects on the flow. The middle of the duct will be replaced by boundary conditions that set the mass flow, which are connected to Elysian's tool.
+The heat exchanger will be modelled using a tool developed by Elysian. The duct inlet and outlet will be simulated to capture their effects on the flow. The duct section including the heat exchanger is not resolved, but instead replaced by boundary conditions connected to Elysian's tool that set the mass flow.
 
-The time step will be in the range of 1 to 2 degrees per step, as found in the literature \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025,sturmerUnsteadyCFDSimulations2006,stokkermansValidationComparisonRANS2018,vanarnhemUnconventionalPropellerAirframe2022}. If a larger time step gives the same results, it will be used. After a number of rotations, the effect of the propeller is expected to become periodic, at which point the flow will be converged.
+The time step will be 1 to 2 degrees per step, as reported in the literature \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025,sturmerUnsteadyCFDSimulations2006,stokkermansValidationComparisonRANS2018,vanarnhemUnconventionalPropellerAirframe2022}. If a larger time step yields the same results, it will be used. After several rotations, the effect of the propeller is expected to become periodic when forces repeat each revolution (within tolerance), at which point the flow will be converged.
 
 \subsection{Verification and validation}
 \prompt{Mesh and time-step independence (e.g.\ GCI); validation in building blocks (isolated propeller, propeller--wing, duct) with public experimental data, since AnDREA wind-tunnel data comes after the thesis; acceptable agreement per quantity.}
