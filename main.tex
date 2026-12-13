@@ -176,7 +176,7 @@ EV1--EV4 & Elysian & --/\yes & \yes & TO & RANS/URANS & Duct boundary, grid or t
 \end{tabular}
 \end{table}
 
-\subsection{Tools and computational resources}
+\subsection{Tools and computational resources}\label{sec:tools}
 \prompt{Solver software, meshing and post-processing tools, programming language, and computing facility (e.g.\ DelftBlue), with the reason for each choice and the estimated compute budget.}
 
 The simulations will be performed in Ansys Fluent, which has been used for a comparable propeller--wing--flap study \citep{plijterAerodynamicInteractionEffects2023} and offers the $k$--$\omega$ SST model with curvature correction and the $\gamma$--$Re_\theta$ transition model. Meshing, solving and initial post-processing can be done within Ansys. Python scripts will be used for further processing, such as time and phase averaging and computing pressure recovery, DC(60) and force breakdowns. A tool developed by Elysian provides the duct boundary conditions.
@@ -185,6 +185,27 @@ The simulations will be run on the TU Delft supercomputer DelftBlue. Jobs are qu
 
 \subsection{Limitations}
 \prompt{Limitations of the simulation environment and set-up: URANS assumptions, simplified heat exchanger, no own validation data, number of cases the budget allows.}
+
+The strongest limitation is the lack of experimental data for the Elysian geometry. Because of this, validation is performed indirectly on comparable geometries (Section~\ref{sec:vv}). The experimental data for the TUD-PWF geometry are also limited, as they are only time-averaged, so the unsteady results remain unvalidated. Further limiting the validation, the propeller is validated separately from the duct, while exactly this interaction is what is being studied.
+% SUGGESTIONS on how this limits the results (pick, rewrite in your own words, then delete):
+% - No Elysian data: absolute values carry an unknown error; differences between configurations are more reliable than absolute values.
+% - Time-averaged data only: unsteady loads and DC(60) fluctuations can only be presented as indicative trends.
+% - Separate validation: errors in how the slipstream and blade wakes enter the inlet would go unnoticed, so the propeller--inlet results are the least certain.
+
+The duct is represented by boundary conditions connected to Elysian's tool, which simplifies the flow in the duct. The total pressure and the distortion, expressed by the distortion coefficient DC(60), cannot be modelled properly from the second boundary face in the duct onwards, beyond the Elysian tool. The boundary conditions also set the mass flow, so it is not a result of the geometry. This is only accurate if the actual duct has a device, such as a fan or a controllable exit, that sets the mass flow.
+% SUGGESTIONS:
+% - Downstream of the second face, the outlet jet starts from an imposed condition, so its effect on the wing and flap is approximate.
+% - Conclusions hold at the set mass flow only; they say nothing about how much air a passive duct would draw.
+
+Computation time is another major limitation. Verifying, validating and simulating the Elysian cases requires a large number of CPU hours (Section~\ref{sec:tools}). Without careful planning, the results might not be properly verified or validated.
+% SUGGESTIONS:
+% - The budget limits the number of grids, time steps, flight conditions and ducts, so conclusions are specific to the cases run.
+
+% OTHER LIMITATIONS, left out of the text (for your reading):
+% - URANS turbulence and transition modelling can miss where the flow separates and tends to smear out vortices.
+% - Wind tunnel Reynolds number: results do not transfer directly to full scale.
+% - Heating by the heat exchanger may be left out, depending on what the Elysian tool imposes at the outlet.
+% - Narrow scope: one duct, two flight conditions and one set mass flow, apart from the small sweep.
 
 \subsection{Expected data and results}
 \prompt{Briefly describe the expected results per sub-question, then list the data the project produces or reuses in Table~\ref{tab:data}.}
