@@ -179,6 +179,10 @@ EV1--EV4 & Elysian & --/\yes & \yes & TO & RANS/URANS & Duct boundary, grid or t
 \subsection{Tools and computational resources}
 \prompt{Solver software, meshing and post-processing tools, programming language, and computing facility (e.g.\ DelftBlue), with the reason for each choice and the estimated compute budget.}
 
+The simulations will be performed in Ansys Fluent, which has been used for a comparable propeller--wing--flap study \citep{plijterAerodynamicInteractionEffects2023} and offers the $k$--$\omega$ SST model with curvature correction and the $\gamma$--$Re_\theta$ transition model. Meshing, solving and initial post-processing can be done within Ansys. Python scripts will be used for further processing, such as time and phase averaging and computing pressure recovery, DC(60) and force breakdowns. A tool developed by Elysian provides the duct boundary conditions.
+
+The simulations will be run on the TU Delft supercomputer DelftBlue. Jobs are queued and prioritised by fair share, so no fixed compute budget is assigned in advance \citep{dhpcDelftBlueAccounting}. As an indication of cost, a comparable URANS run with 190 million cells required about 82,000 CPU hours \citep{plijterAerodynamicInteractionEffects2023}. With six full propeller-on runs, the total is in the order of 500,000 CPU hours, excluding grid and sensitivity studies. Additional resources through the faculty research share may therefore be needed.
+
 \subsection{Limitations}
 \prompt{Limitations of the simulation environment and set-up: URANS assumptions, simplified heat exchanger, no own validation data, number of cases the budget allows.}
 
