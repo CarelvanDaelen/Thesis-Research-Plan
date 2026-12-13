@@ -195,13 +195,9 @@ Further limiting the validation, the propeller is validated separately from the 
 % - Time-accurate data: Sinnige et al. 2018, Zheng 2025.
 % - Propeller--intake case: Zheng 2025, Ruiz-Calavera 2010.
 
-The duct is represented by boundary conditions connected to Elysian's tool, which simplifies the flow in the duct. The total pressure and the distortion, expressed by the distortion coefficient DC(60), cannot be modelled properly from the second boundary face in the duct onwards, beyond the Elysian tool. The boundary conditions also set the mass flow, so it is not a result of the geometry. This is only accurate if the actual duct has a device, such as a fan or a controllable exit, that sets the mass flow.
-% SUGGESTIONS:
-% - Downstream of the second face, the outlet jet starts from an imposed condition, so its effect on the wing and flap is approximate.
-% - Conclusions hold at the set mass flow only; they say nothing about how much air a passive duct would draw.
-% MITIGATION:
-% - Move the boundary face to check it does not affect the inlet results (EV1), and evaluate DC(60) well upstream of it.
-% - Vary the mass flow around the nominal value to show how sensitive the results are (EV3).
+The duct is represented by boundary conditions connected to Elysian's tool, which simplifies the flow in the duct. The total pressure and the distortion, expressed by the distortion coefficient DC(60), cannot be modelled properly from the second boundary face in the duct onwards, beyond the Elysian tool. Because the flow is imposed directly at this face, the effect of the outlet jet on the wing and flap is changed in unknown ways. The sensitivity to this can be checked by moving the boundary face further upstream in an additional run.
+
+The boundary conditions also set the mass flow, so it is not a result of the geometry, and the flow that a passive duct would draw remains unknown. A set mass flow is only accurate if the actual duct has a device, such as a fan or a controllable exit, that sets it. Additional runs with a varied mass flow show the effect of changing it.
 
 The main limitations of URANS with the SST $k$--$\omega$ model are the excessive dissipation of vortex cores and the limited accuracy for separated flow under strong adverse pressure gradients. The corrections described in Section~\ref{sec:setup} can partly reduce these limitations, and comparing the separation location with experiments during validation shows how large the remaining error is.
 
