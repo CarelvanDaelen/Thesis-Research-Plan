@@ -117,7 +117,7 @@ How do a blade-resolved propeller slipstream and a nacelle-mounted cooling duct 
 The research question will be answered using steady and unsteady CFD simulations to model the flow over the geometry. For this to be possible, the method and model first have to be verified, then validated to be sure the results represent the actual flow. With a verified and validated model, runs will be performed to capture and isolate interaction effects, after which these results will be analysed to answer the main and sub-questions.
 
 
-\subsection{Simulation approach and set-up}
+\subsection{Simulation approach and set-up}\label{sec:setup}
 \prompt{Geometry and configurations (which duct first, cruise and high-lift); propeller representation (resolved blades on a sliding mesh vs actuator methods); turbulence model and corrections (k-$\omega$ SST vs Spalart--Allmaras); transition; mesh strategy and y+ target; domain (free air vs tunnel walls, half model); heat-exchanger boundary condition; time step and periodic convergence. Justify each choice with a source or trade-off, consistent with the simulation configuration register.}
 
 The simulations are based on a CAD model of the Elysian geometry, the wind tunnel model that includes propeller, wing, nacelle, flap and S-duct. This geometry will be modified into configurations with no propeller and no duct to isolate the interaction effects. Additionally, the TUD-PWF geometry will be modelled and compared to Duivenvoorden's time-averaged wind tunnel data \citep{duivenvoordenExperimentalInvestigationAerodynamic2022,duivenvoordenAerodynamicPhenomenaPropellerWingFlap2025} to validate the turbulence model and its corrections for the time-averaged results. The duct flow is validated separately on a public S-duct benchmark (Section~\ref{sec:vv}). The geometry will be modelled in cruise and take-off configurations. All runs are performed at wind tunnel Reynolds numbers, as required for validation, with Elysian's design conditions scaled to the tunnel, in which the model will also be tested.
@@ -203,19 +203,14 @@ The duct is represented by boundary conditions connected to Elysian's tool, whic
 % - Move the boundary face to check it does not affect the inlet results (EV1), and evaluate DC(60) well upstream of it.
 % - Vary the mass flow around the nominal value to show how sensitive the results are (EV3).
 
-Computation time is another major limitation. Verifying, validating and simulating the Elysian cases requires a large number of CPU hours (Section~\ref{sec:tools}). Without careful planning, the results might not be properly verified or validated.
-% SUGGESTIONS:
-% - The budget limits the number of grids, time steps, flight conditions and ducts, so conclusions are specific to the cases run.
-% MITIGATION:
-% - Run a small test case early to measure the cost, and ask for the faculty research share through the supervisor.
-% - Run in order of priority: validation first, then the core Elysian cases, then the extras.
+The main limitations of URANS with the SST $k$--$\omega$ model are the excessive dissipation of vortex cores and the limited accuracy for separated flow under strong adverse pressure gradients. The corrections described in Section~\ref{sec:setup} can partly reduce these limitations, and comparing the separation location with experiments during validation shows how large the remaining error is.
+
+Computation time is another major limitation. Verifying, validating and simulating the Elysian cases requires a large number of CPU hours (Section~\ref{sec:tools}), which might limit the number of runs that can be performed. In the worst case, only the take-off condition can be simulated and cruise is left out. To mitigate this, the runs that can be dropped are decided in advance, the remaining runs are performed in order of priority, and the run cost is tested early.
 
 % OTHER LIMITATIONS, left out of the text (for your reading):
-% - URANS turbulence and transition modelling can miss where the flow separates and tends to smear out vortices.
 % - Wind tunnel Reynolds number: results do not transfer directly to full scale.
 % - Heating by the heat exchanger may be left out, depending on what the Elysian tool imposes at the outlet.
 % - Narrow scope: one duct, two flight conditions and one set mass flow, apart from the small sweep.
-% MITIGATION for URANS and transition modelling: curvature correction, transition model, grid study, and comparing separation location with experiment.
 
 \subsection{Expected data and results}
 \prompt{Briefly describe the expected results per sub-question, then list the data the project produces or reuses in Table~\ref{tab:data}.}
