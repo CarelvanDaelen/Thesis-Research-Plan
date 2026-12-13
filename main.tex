@@ -191,21 +191,33 @@ The strongest limitation is the lack of experimental data for the Elysian geomet
 % - No Elysian data: absolute values carry an unknown error; differences between configurations are more reliable than absolute values.
 % - Time-averaged data only: unsteady loads and DC(60) fluctuations can only be presented as indicative trends.
 % - Separate validation: errors in how the slipstream and blade wakes enter the inlet would go unnoticed, so the propeller--inlet results are the least certain.
+% MITIGATION:
+% - Validate in building blocks, then keep the same models, mesh rules and time step on the Elysian geometry.
+% - Base conclusions on differences between configurations.
+% - Compare unsteady trends with published phase-resolved data (e.g. Sinnige et al. 2018, Zheng 2025; suitability not yet checked).
+% - If time permits, add a propeller--intake validation case (Zheng 2025 or Ruiz-Calavera 2010).
 
 The duct is represented by boundary conditions connected to Elysian's tool, which simplifies the flow in the duct. The total pressure and the distortion, expressed by the distortion coefficient DC(60), cannot be modelled properly from the second boundary face in the duct onwards, beyond the Elysian tool. The boundary conditions also set the mass flow, so it is not a result of the geometry. This is only accurate if the actual duct has a device, such as a fan or a controllable exit, that sets the mass flow.
 % SUGGESTIONS:
 % - Downstream of the second face, the outlet jet starts from an imposed condition, so its effect on the wing and flap is approximate.
 % - Conclusions hold at the set mass flow only; they say nothing about how much air a passive duct would draw.
+% MITIGATION:
+% - Move the boundary face to check it does not affect the inlet results (EV1), and evaluate DC(60) well upstream of it.
+% - Vary the mass flow around the nominal value to show how sensitive the results are (EV3).
 
 Computation time is another major limitation. Verifying, validating and simulating the Elysian cases requires a large number of CPU hours (Section~\ref{sec:tools}). Without careful planning, the results might not be properly verified or validated.
 % SUGGESTIONS:
 % - The budget limits the number of grids, time steps, flight conditions and ducts, so conclusions are specific to the cases run.
+% MITIGATION:
+% - Run a small test case early to measure the cost, and ask for the faculty research share through the supervisor.
+% - Run in order of priority: validation first, then the core Elysian cases, then the extras.
 
 % OTHER LIMITATIONS, left out of the text (for your reading):
 % - URANS turbulence and transition modelling can miss where the flow separates and tends to smear out vortices.
 % - Wind tunnel Reynolds number: results do not transfer directly to full scale.
 % - Heating by the heat exchanger may be left out, depending on what the Elysian tool imposes at the outlet.
 % - Narrow scope: one duct, two flight conditions and one set mass flow, apart from the small sweep.
+% MITIGATION for URANS and transition modelling: curvature correction, transition model, grid study, and comparing separation location with experiment.
 
 \subsection{Expected data and results}
 \prompt{Briefly describe the expected results per sub-question, then list the data the project produces or reuses in Table~\ref{tab:data}.}
