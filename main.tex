@@ -12,6 +12,7 @@
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
@@ -19,6 +20,7 @@
 \usepackage[parfill]{parskip}             % blank line between paragraphs, no indent
 \usepackage{titlesec}
 \usepackage{caption}
+\usepackage{pdflscape}                    % landscape page for the full test matrix
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[round,authoryear]{natbib}     % (author, year) citations; check style with supervisor
@@ -45,6 +47,7 @@
 \newcommand{\prompt}[1]{\ifshowprompts{\color{gray}\small\itshape #1\par}\fi}
 \newcommand{\fillin}[1]{\ifshowprompts{\color{gray}\itshape #1}\fi}  % inline version
 
+\newcommand{\yes}{$\checkmark$}
 \newcommand{\plantitle}{Propeller--Wing--Nacelle--Duct Interaction Effects: a 3D URANS Study}
 
 \begin{document}
@@ -142,6 +145,36 @@ As the available wind tunnel data is only time-averaged, only the time-averaged 
 
 \subsection{Test matrix and analysis}
 \prompt{Reference cases needed to isolate interaction effects; case list per sub-question; metrics (propeller, inlet, duct/outlet, wing/flap); thrust--drag and cooling-drag bookkeeping; time- and phase-averaging.}
+
+Table~\ref{tab:matrix} shows a compact version of the test matrix; the full version is given in Appendix C. The tests are set up as follows. The verification and validation runs (V1--V5) come first. In these, the isolated propeller, the validation geometry (TUD-PWF) and the S-duct are simulated with several grid resolutions and time steps for verification, and compared with experimental data at various flight conditions for validation. With these runs, the simulation settings are tested and frozen so that they can be used for the Elysian geometry. The simulations on the Elysian geometry (E1--E8) vary three things: propeller on or off, take-off or cruise, and duct present or not. By comparing these configurations, the interaction effects can be isolated. In addition, sensitivity checks (EV1--EV4) test how the results depend on the position of the duct boundary, the grid or time step, the cooling mass flow and the tunnel walls.
+
+If time permits, additional runs can be added. These would show the effect of the wing and flap on the propeller and inlet (nacelle without wing and flap), separate the effect of the flap deflection from that of the propeller loading (flap retracted at take-off), and show what resolved blades add over an actuator disk model.
+
+\begin{table}[h]
+\centering
+\caption{Compact test matrix. \checkmark\ present, -- absent; CR cruise, TO take-off.}
+\label{tab:matrix}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.5cm}cc>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+\textbf{Runs} & \textbf{Geometry} & \textbf{Prop} & \textbf{Duct} & \textbf{Condition} & \textbf{Solver} & \textbf{Purpose} \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Verification and validation}} \\
+V1 & XPROP-S alone & \yes & -- & $J$ = 0.8 and 1.0 & RANS & Thrust and torque \\
+V2--V4 & TUD-PWF & --/\yes & -- & $\alpha$ 0$^\circ$, flap 0$^\circ$; $\alpha$ 8$^\circ$, flap 15$^\circ$ & RANS (prop off), URANS (prop on) & Pressure, wake, separation \\
+V5 & Wellborn S-duct & -- & \yes & Mach 0.6 & RANS & Recovery, DC(60) \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Main runs}} \\
+E1--E4 & Elysian & -- & \yes/-- & CR, TO & RANS & Propeller-off baselines \\
+E5--E8 & Elysian & \yes & \yes/-- & CR, TO & URANS & Interaction effects \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Sensitivity checks}} \\
+EV1--EV4 & Elysian & --/\yes & \yes & TO & RANS/URANS & Duct boundary, grid or time step, mass flow, tunnel walls \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Tools and computational resources}
 \prompt{Solver software, meshing and post-processing tools, programming language, and computing facility (e.g.\ DelftBlue), with the reason for each choice and the estimated compute budget.}
@@ -241,5 +274,45 @@ No validation data for the full configuration & Weaker credibility & \\
 
 \section*{Appendix B: Gantt Chart}
 \prompt{Gantt chart, and optionally a Work Breakdown Structure and/or Work Flow Diagram.}
+
+\begin{landscape}
+\section*{Appendix C: Full test matrix}
+\begin{table}[h]
+\centering
+\caption{Full test matrix. \checkmark\ present, -- absent; CR cruise, TO take-off; TBD: not yet known; $^\dagger$ URANS if the flow separates; ``frozen'': rule fixed after validation. All runs except V1 and V5 include the wing and nacelle.}
+\label{tab:matrixfull}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule
+\textbf{Run} & \textbf{Geometry} & \textbf{Prop} & \textbf{Duct} & \textbf{Condition} & \textbf{Solver} & \textbf{Grid} & \textbf{Time step} & \textbf{Mass flow} & \textbf{Compared with} \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{Verification and validation}} \\
+V1 & XPROP-S alone & \yes & -- & $J$ 0.8 and 1.0, 30 m/s & RANS, rotating frame & 3 grids & -- & -- & de Vries: thrust, torque \\
+V2a & TUD-PWF & -- & -- & $\alpha$ 8$^\circ$, flap 15$^\circ$ & RANS$^\dagger$ & 3 grids & -- & -- & Duivenvoorden: pressure, wake, separation \\
+V2b & TUD-PWF & -- & -- & $\alpha$ 0$^\circ$, flap 0$^\circ$ & RANS & as V2a & -- & -- & Duivenvoorden: pressure, wake, separation \\
+V3 & TUD-PWF & \yes & -- & $\alpha$ 8$^\circ$, flap 15$^\circ$, $J$ 0.8 & URANS & 2 grids & 2$^\circ$, 1$^\circ$, 0.5$^\circ$ & -- & Duivenvoorden; V2a \\
+V4 & TUD-PWF & \yes & -- & $\alpha$ 0$^\circ$, flap 0$^\circ$, $J$ 1.0 & URANS & frozen & frozen & -- & Duivenvoorden; V2b \\
+V5 & Wellborn S-duct & -- & \yes & Mach 0.6 & RANS & 3 grids & -- & as test & Wellborn: recovery, DC(60) \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{Main runs, Elysian geometry}} \\
+E1 & Elysian & -- & \yes & CR, flap 0$^\circ$ & RANS & frozen & -- & nominal & E3 \\
+E2 & Elysian & -- & \yes & TO, flap TBD & RANS$^\dagger$ & frozen & -- & nominal & E4 \\
+E3 & Elysian & -- & -- & CR, flap 0$^\circ$ & RANS & frozen & -- & -- & Baseline \\
+E4 & Elysian & -- & -- & TO, flap TBD & RANS$^\dagger$ & frozen & -- & -- & Baseline \\
+E5 & Elysian & \yes & -- & CR, flap 0$^\circ$ & URANS & frozen & frozen & -- & E3 \\
+E6 & Elysian & \yes & -- & TO, flap TBD & URANS & frozen & frozen & -- & E4 \\
+E7 & Elysian & \yes & \yes & CR, flap 0$^\circ$ & URANS & frozen & frozen & nominal & E5, E1 \\
+E8 & Elysian & \yes & \yes & TO, flap TBD & URANS & frozen & frozen & nominal & E6, E2, E7 \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{Sensitivity checks}} \\
+EV1 & E2 & -- & \yes & TO, flap TBD & RANS & frozen & -- & nominal & E2, duct boundary face moved \\
+EV2 & E8 & \yes & \yes & TO, flap TBD & URANS & finer & smaller & nominal & E8 (grid or time step) \\
+EV3 & E8 & \yes & \yes & TO, flap TBD & URANS & frozen & frozen & 2--3 values & E8 \\
+EV4 & E2 & -- & \yes & TO, flap TBD & RANS & frozen & -- & nominal & E2, tunnel walls vs.\ free air \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{landscape}
 
 \end{document}
