@@ -186,16 +186,14 @@ The simulations will be run on the TU Delft supercomputer DelftBlue. Jobs are qu
 \subsection{Limitations}
 \prompt{Limitations of the simulation environment and set-up: URANS assumptions, simplified heat exchanger, no own validation data, number of cases the budget allows.}
 
-The strongest limitation is the lack of experimental data for the Elysian geometry. Because of this, validation is performed indirectly on comparable geometries (Section~\ref{sec:vv}). The experimental data for the TUD-PWF geometry are also limited, as they are only time-averaged, so the unsteady results remain unvalidated. Further limiting the validation, the propeller is validated separately from the duct, while exactly this interaction is what is being studied.
-% SUGGESTIONS on how this limits the results (pick, rewrite in your own words, then delete):
-% - No Elysian data: absolute values carry an unknown error; differences between configurations are more reliable than absolute values.
-% - Time-averaged data only: unsteady loads and DC(60) fluctuations can only be presented as indicative trends.
-% - Separate validation: errors in how the slipstream and blade wakes enter the inlet would go unnoticed, so the propeller--inlet results are the least certain.
-% MITIGATION:
-% - Validate in building blocks, then keep the same models, mesh rules and time step on the Elysian geometry.
-% - Base conclusions on differences between configurations.
-% - Compare unsteady trends with published phase-resolved data (e.g. Sinnige et al. 2018, Zheng 2025; suitability not yet checked).
-% - If time permits, add a propeller--intake validation case (Zheng 2025 or Ruiz-Calavera 2010).
+The strongest limitation is the lack of experimental data for the Elysian geometry. As a result, the absolute values might have an unknown error, although differences between configurations are expected to be more reliable. To mitigate this, the method is verified and validated piece by piece on comparable geometries (Section~\ref{sec:vv}).
+
+The experimental data for the TUD-PWF geometry are also limited, as they are only time-averaged, so the unsteady results remain unvalidated. Unsteady loads and fluctuations can only be compared with other published time-accurate data, which checks trends but does not validate them.
+
+Further limiting the validation, the propeller is validated separately from the duct, while exactly this interaction is what is being studied. Unknown errors in the intake flow could therefore be present. If time permits, an additional validation case on propeller--intake interaction can be added.
+% Candidate sources (suitability not yet checked):
+% - Time-accurate data: Sinnige et al. 2018, Zheng 2025.
+% - Propeller--intake case: Zheng 2025, Ruiz-Calavera 2010.
 
 The duct is represented by boundary conditions connected to Elysian's tool, which simplifies the flow in the duct. The total pressure and the distortion, expressed by the distortion coefficient DC(60), cannot be modelled properly from the second boundary face in the duct onwards, beyond the Elysian tool. The boundary conditions also set the mass flow, so it is not a result of the geometry. This is only accurate if the actual duct has a device, such as a fan or a controllable exit, that sets the mass flow.
 % SUGGESTIONS:
