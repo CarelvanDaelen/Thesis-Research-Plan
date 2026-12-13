@@ -205,7 +205,7 @@ The duct is represented by boundary conditions connected to Elysian's tool, whic
 
 The main limitations of URANS with the SST $k$--$\omega$ model are the excessive dissipation of vortex cores and the limited accuracy for separated flow under strong adverse pressure gradients. The corrections described in Section~\ref{sec:setup} can partly reduce these limitations, and comparing the separation location with experiments during validation shows how large the remaining error is.
 
-Computation time is another major limitation. Verifying, validating and simulating the Elysian cases requires a large number of CPU hours (Section~\ref{sec:tools}), which might limit the number of runs that can be performed. In the worst case, only the take-off condition can be simulated and cruise is left out. To mitigate this, the runs that can be dropped are decided in advance, the remaining runs are performed in order of priority, and the run cost is tested early.
+Computation time is another major limitation. Verifying, validating and simulating the Elysian cases requires a large number of CPU hours (Section~\ref{sec:tools}), which might limit the number of runs that can be performed. In the worst case, only the take-off condition can be simulated and cruise is left out. Without careful planning, the results might also not be properly verified or validated. To mitigate this, the runs that can be dropped are decided in advance, the remaining runs are performed in order of priority, and the run cost is tested early.
 
 % OTHER LIMITATIONS, left out of the text (for your reading):
 % - Wind tunnel Reynolds number: results do not transfer directly to full scale.
