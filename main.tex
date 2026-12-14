@@ -23,7 +23,7 @@
 \usepackage{pdflscape}                    % landscape page for the full test matrix
 \usepackage{enumitem}
 \usepackage{fancyhdr}
-\usepackage[round,authoryear]{natbib}     % (author, year) citations; check style with supervisor
+\usepackage[numbers,square,sort&compress]{natbib} % numbered citations [1], [3--6]; check style with supervisor
 \usepackage[hidelinks]{hyperref}
 
 % ---- Template look: blue serif headings, page number bottom right ----
@@ -290,8 +290,8 @@ No validation data for the full configuration & Weaker credibility & \\
 % ---- References ----
 % references.bib is imported from Zotero: refresh it in Overleaf (click the file,
 % then Refresh) after changing entries in Zotero. Don't edit it by hand.
-% (Author, year) citations via natbib; check the preferred style with your supervisor.
-\bibliographystyle{plainnat}
+% Numbered citations via natbib, in order of first citation; check the preferred style with your supervisor.
+\bibliographystyle{unsrtnat}
 \bibliography{references,extra}
 
 % ---- Appendices ----
