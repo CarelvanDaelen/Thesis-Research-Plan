@@ -122,7 +122,7 @@ The SST $k$--$\omega$ turbulence model will be used. A curvature correction will
 
 The meshing strategy is based on similar simulations from the literature. A hybrid mesh is planned, with prism layers on all walls and $y^+ \approx 1$ without wall functions \citep{stokkermansValidationComparisonRANS2018,mahoAerodynamicsWingIntegratedRamAir2025,atalayerAerodynamicInvestigationSduct2017}. It will be refined at the blades, spinner, slipstream, inlet lips, duct bends, outlet jet, nacelle--wing junction and flap. The six-bladed propeller will rotate in a sliding-mesh domain \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025,plijterAerodynamicInteractionEffects2023}. The full model will be meshed without a symmetry plane, either in the wind-tunnel test section with slip walls or in free air with the far field about 20 chords away \citep{atalayerAerodynamicInvestigationSduct2017}, checked with a sensitivity study.
 
-The heat exchanger will be modelled using a tool developed by Elysian. The duct inlet and outlet will be simulated to capture their effects on the flow. The duct section including the heat exchanger is not resolved, but instead replaced by boundary conditions connected to Elysian's tool that set the mass flow. The pressure rise required from the cooling system will follow from the mass-flow-weighted, time-averaged total pressure at the two boundary faces, taken from the CFD solution, plus the total-pressure loss of the heat exchanger and omitted duct section at the prescribed mass flow, taken from Elysian's tool: $\Delta p_{0,\mathrm{req}} = p_{0,\mathrm{out}} - p_{0,\mathrm{in}} + \Delta p_{0,\mathrm{HX}}$.
+The duct inlet and outlet are resolved; the duct section with the heat exchanger is replaced by boundary conditions, connected to a tool developed by Elysian, that set the mass flow. The pressure rise required from the cooling system will follow from the mass-flow-weighted, time-averaged total pressure at the two boundary faces, taken from the CFD solution, plus the total-pressure loss of the heat exchanger and omitted duct section at the prescribed mass flow, taken from Elysian's tool: $\Delta p_{0,\mathrm{req}} = p_{0,\mathrm{out}} - p_{0,\mathrm{in}} + \Delta p_{0,\mathrm{HX}}$.
 
 
 \subsection{Verification and validation}\label{sec:vv}
@@ -134,7 +134,7 @@ Validation is performed in building blocks with public experimental data. The TU
 
 To count as validated, each component will be compared on its own quantities. The isolated propeller will be compared on thrust and power coefficients against $J$; the wing--flap and propeller--wing--flap configurations on surface pressure, wake total pressure and separation location; and the S-duct on total pressure recovery and DC(60) at the duct exit. For each quantity, the difference between CFD and experiment will be assessed against the numerical and experimental uncertainty. Acceptance thresholds will be fixed before the validation runs; where no uncertainty can be obtained, the comparison for that quantity will be reported as qualitative.
 
-As the available wind tunnel data is only time-averaged, only the time-averaged URANS solution, not its amplitudes, phase or blade-passing information, can be validated. When the simulation setup is validated for the TUD-PWF geometry, the same turbulence and transition model, propeller representation, meshing and time-step rules will be used for the Elysian geometry.
+As the available wind tunnel data is only time-averaged, only the time-averaged URANS solution can be validated. When the simulation setup is validated for the TUD-PWF geometry, the same turbulence and transition model, propeller representation, meshing and time-step rules will be used for the Elysian geometry.
 
 \subsection{Test matrix and analysis}
 \prompt{Reference cases needed to isolate interaction effects; case list per sub-question; metrics (propeller, inlet, duct/outlet, wing/flap); thrust--drag and cooling-drag bookkeeping; time- and phase-averaging.}
@@ -177,14 +177,14 @@ EV1--EV4 & Elysian & --/\yes & \yes & TO & RANS/URANS & Duct boundary, grid or t
 \subsection{Tools and computational resources}\label{sec:tools}
 \prompt{Solver software, meshing and post-processing tools, programming language, and computing facility (e.g.\ DelftBlue), with the reason for each choice and the estimated compute budget.}
 
-The simulations will be performed in Ansys Fluent, which has been used for a comparable propeller--wing--flap study \citep{plijterAerodynamicInteractionEffects2023}. Meshing, solving and initial post-processing can be done within Ansys. Python scripts will be used for further processing, such as time and phase averaging and computing pressure recovery, DC(60) and force breakdowns.
+The simulations will be performed in Ansys Fluent, which has been used for a comparable propeller--wing--flap study \citep{plijterAerodynamicInteractionEffects2023}. Python scripts will be used for further processing, such as time and phase averaging and computing pressure recovery, DC(60) and force breakdowns.
 
 The simulations will be run on the TU Delft supercomputer DelftBlue. Jobs are queued and prioritised by fair share, so no fixed compute budget is assigned in advance \citep{dhpcDelftBlueAccounting}. As an indication of cost, a comparable URANS run with 190 million cells required about 82,000 CPU hours \citep{plijterAerodynamicInteractionEffects2023}. With six full propeller-on runs, the total is in the order of 500,000 CPU hours, excluding grid and sensitivity studies. Additional resources through the faculty research share may therefore be needed.
 
 \subsection{Limitations}
 \prompt{Limitations of the simulation environment and set-up: URANS assumptions, simplified heat exchanger, no own validation data, number of cases the budget allows.}
 
-The strongest limitation is the lack of experimental data for the Elysian geometry. As a result, the absolute values might have an unknown error, although differences between configurations are expected to be more reliable. To mitigate this, the method is verified and validated piece by piece on comparable geometries (Section~\ref{sec:vv}).
+The strongest limitation is the lack of experimental data for the Elysian geometry. As a result, the absolute values might have an unknown error, although differences between configurations are expected to be more reliable. To mitigate this, the method is verified and validated on comparable geometries (Section~\ref{sec:vv}).
 
 The validation data are also only time-averaged (Section~\ref{sec:vv}), so the unsteady results remain unvalidated. Unsteady loads and fluctuations can only be compared with other published time-accurate data, which checks trends but does not validate them.
 
@@ -211,6 +211,7 @@ Computation time (Section~\ref{sec:tools}) might limit the number of runs that c
 
 For sub-question 1, the propeller is expected to raise the inlet pressure recovery by a few percent in cruise and more at take-off \citep{katzEffectPropellerEngine1982,renInfluencePropellerSlipstream2021}, and to raise DC(60) considerably \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025}, with time-accurate peaks at the blade-passing frequency above the time-averaged value. With the mass flow and heat exchanger loss fixed, the higher inlet total pressure should lower the required pressure rise. For sub-question 2, the inlet is expected to ingest part of the nacelle boundary layer, so a thinner boundary layer reaches the nacelle--wing junction, delaying separation there and lowering drag, at the cost of a lower inlet recovery. With the propeller on, the lower mass-flow ratio in the faster slipstream is expected to increase spillage drag, while the effect of the outlet jet on lift and flap effectiveness is unclear. For sub-question 3, the higher blade loading at take-off gives more swirl and distortion, so the interaction effects are expected to be stronger, and the required pressure rise highest, as take-off combines the largest cooling demand with the lowest ram pressure.
 
+\setlength{\intextsep}{6pt}
 \begin{table}[!h]
 \centering
 \caption{Expected data}
