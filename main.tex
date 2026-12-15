@@ -26,6 +26,7 @@
 \usepackage{fancyhdr}
 \usepackage[numbers,square,sort&compress]{natbib} % numbered citations [1], [3--6]; check style with supervisor
 \usepackage[hidelinks]{hyperref}
+\usepackage{xurl}                        % lets long URLs in the references break anywhere
 
 % ---- Template look: blue serif headings, page number bottom right ----
 \definecolor{headblue}{RGB}{47,84,150}
@@ -44,7 +45,7 @@
 
 % ---- Writing prompts ----
 \newif\ifshowprompts
-\showpromptstrue
+\showpromptsfalse
 \newcommand{\prompt}[1]{\ifshowprompts{\color{gray}\small\itshape #1\par}\fi}
 \newcommand{\fillin}[1]{\ifshowprompts{\color{gray}\itshape #1}\fi}  % inline version
 
