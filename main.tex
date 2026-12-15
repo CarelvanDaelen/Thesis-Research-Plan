@@ -187,7 +187,7 @@ Further limiting the validation, the propeller is validated separately from the 
 % - Time-accurate data: Sinnige et al. 2018, Zheng 2025.
 % - Propeller--intake case: Zheng 2025, Ruiz-Calavera 2010.
 
-Because the duct section is replaced by boundary conditions, the total pressure and DC(60) cannot be modelled properly from the second boundary face in the duct onwards, and the effect of the outlet jet on the wing and flap is changed in unknown ways. The sensitivity to this is checked by moving the boundary face (EV1).
+Because the duct section is replaced by boundary conditions, the total pressure and DC(60) cannot be modelled properly from the second boundary face in the duct onwards, and the effect of the outlet jet on the wing and flap is changed in unknown ways. Moving the inlet-side boundary face (EV1) checks that the inlet results do not depend on where the duct is cut; the effect on the outlet jet remains a limitation.
 
 The boundary conditions also set the mass flow, so the flow that a passive duct would draw remains unknown. A set mass flow is only accurate if the actual duct has a device, such as a fan or a controllable exit, that sets it. Runs with a varied mass flow (EV3) show the effect of changing it.
 
@@ -246,7 +246,7 @@ WP & Description & Depends on & Duration \\
 \midrule
 WP1 & Literature research & -- & 4 weeks \\
 WP2 & Research plan & WP1 & 2 weeks \\
-WP3 & Set-up: geometries, meshes, solver, test run & WP2, TUD-PWF CAD & 3 weeks \\
+WP3 & Set-up: geometries, meshes, solver, test run & WP2 & 3 weeks \\
 WP4 & Verification and validation (V1--V5) & WP3 & 8 weeks \\
 WP5 & Elysian runs, propeller off (E1--E4, EV1) & WP4, Elysian inputs & 3 weeks \\
 WP6 & Elysian runs, propeller on (E5--E8, EV2--EV4) & WP5 & 6 weeks, incl.\ vacation \\
