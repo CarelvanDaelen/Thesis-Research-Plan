@@ -138,7 +138,12 @@ As the available wind tunnel data is only time-averaged, only the time-averaged 
 \subsection{Test matrix and analysis}
 \prompt{Reference cases needed to isolate interaction effects; case list per sub-question; metrics (propeller, inlet, duct/outlet, wing/flap); thrust--drag and cooling-drag bookkeeping; time- and phase-averaging.}
 
-Table~\ref{tab:matrix} shows a compact version of the test matrix; the full version is given in Appendix C. The verification and validation runs (V1--V5) come first and fix the simulation settings for the Elysian geometry (Section~\ref{sec:vv}). The runs on the Elysian geometry (E1--E8) vary three things: propeller on or off, take-off or cruise, and duct present or not, so that the interaction effects can be isolated. Sensitivity checks (EV1--EV4) test how the results depend on the position of the duct boundary, the grid or time step, the cooling mass flow and the tunnel walls.
+Table~\ref{tab:matrix} shows a compact version of the test matrix; the full version is given in Appendix C. The verification and validation runs (V1--V5) come first and fix the simulation settings for the Elysian geometry (Section~\ref{sec:vv}). The runs on the Elysian geometry (E1--E8) vary three things: propeller on or off, take-off or cruise, and duct present or not, so that the interaction effects can be isolated. 
+
+The propeller performance is measured in thrust, power and efficiency; inlet performance is measured in total pressure recovery for a set mass flow, DC(60), and swirl at the AIP; the duct on the pressure rise required and hydraulic pumping power (formula if relevant); the wing and flap on surface pressure, separation, lift and drag. Forces will be integrated per component so forces can be isolated (e.g. propeller thrust and wing drag). Results are time-averaged over whole revolutions after periodic convergence, and phase-averaged per blade passage for the inlet distortion.
+
+
+Sensitivity checks (EV1--EV4) test how the results depend on the position of the duct boundary, the grid or time step, the cooling mass flow and the tunnel walls.
 
 If time permits, runs can be added that isolate the effect of the wing and flap, separate the flap deflection from the propeller loading, or compare resolved blades with an actuator disk.
 
