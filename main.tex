@@ -20,6 +20,7 @@
 \usepackage[parfill]{parskip}             % blank line between paragraphs, no indent
 \usepackage{titlesec}
 \usepackage{caption}
+\usepackage{pgfgantt}
 \usepackage{pdflscape}                    % landscape page for the full test matrix
 \usepackage{enumitem}
 \usepackage{fancyhdr}
@@ -232,17 +233,27 @@ Post-processed results & CSV, PDF, Python & Own scripts & Answering research que
 
 \textbf{Work packages}
 
+The thesis is split into the work packages in Table~\ref{tab:wp}. Their dependencies show the order in which the work has to be performed, and the durations are a rough estimate that may change. The schedule is shown as a Gantt chart in Appendix B.
+
 \begin{table}[h]
 \centering
 \caption{Work packages}
+\label{tab:wp}
 \small
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{3.2cm}l@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
 \toprule
 WP & Description & Depends on & Duration \\
 \midrule
-WP1 & & & \\
-WP2 & & & \\
-WP3 & & & \\
+WP1 & Literature research & -- & 4 weeks \\
+WP2 & Research plan & WP1 & 2 weeks \\
+WP3 & Set-up: geometries, meshes, solver, DelftBlue, test run for cost & WP2, TUD-PWF CAD & 3 weeks \\
+WP4 & Verification and validation (V1--V5) & WP3 & 8 weeks \\
+WP5 & Elysian runs without propeller (E1--E4, EV1) & WP4, Elysian geometry and inputs & 3 weeks \\
+WP6 & Elysian runs with propeller (E5--E8, EV2--EV4) & WP5 & 6 weeks, includes vacation \\
+WP7 & Post-processing of each run as it finishes & WP4--WP6 & Ongoing \\
+WP8 & Analysis and answering the research questions & WP6 & 3 weeks \\
+WP9 & Reporting: mid-term, green light draft, final thesis & All & Throughout \\
+WP10 & Buffer, or extra runs if time permits & -- & 3 weeks \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -295,7 +306,43 @@ No validation data for the full configuration & Weaker credibility & \\
 \prompt{State whether you used AI tools. If so: which tool(s) (model, version, effort), and how you used them: the category (e.g.\ grammar, idea exploration, literature search, literature synthesis, revising argumentation), the purpose, and the level of AI contribution.}
 
 \section*{Appendix B: Gantt Chart}
-\prompt{Gantt chart, and optionally a Work Breakdown Structure and/or Work Flow Diagram.}
+
+\begin{figure}[h]
+\centering
+\small
+\begin{ganttchart}[
+  hgrid, vgrid={*1{black!10, dotted}},
+  x unit=0.33cm, y unit chart=0.5cm, y unit title=0.45cm,
+  title label font=\scriptsize, title height=1,
+  bar label font=\small, milestone label font=\small\itshape,
+  bar/.append style={fill=blue!35},
+  bar height=0.6, milestone height=0.6,
+  group label font=\small\bfseries,
+  milestone/.append style={fill=red!70},
+  inline/.style={}
+]{1}{37}
+\gantttitle{Nov}{3}\gantttitle{Dec}{4}\gantttitle{Jan}{4}\gantttitle{Feb}{4}\gantttitle{Mar}{5}\gantttitle{Apr}{4}\gantttitle{May}{5}\gantttitle{Jun}{4}\gantttitle{Jul}{4}\\
+\gantttitlelist{1,...,37}{1}\\
+\ganttmilestone{Kick-off}{1}\\
+\ganttbar{WP1 Literature research}{1}{4}\\
+\ganttbar{WP2 Research plan}{4}{5}\\
+\ganttmilestone{Research plan deadline}{5}\\
+\ganttbar{WP3 Set-up}{6}{10}\\
+\ganttbar{WP4 Verification and validation}{10}{18}\\
+\ganttmilestone{Mid-term review}{19}\\
+\ganttbar{WP5 Elysian, propeller off}{19}{21}\\
+\ganttbar{WP6 Elysian, propeller on}{22}{29}\\
+\ganttbar{WP7 Post-processing}{11}{29}\\
+\ganttbar{WP8 Analysis}{29}{31}\\
+\ganttmilestone{Green light review}{32}\\
+\ganttbar[bar/.append style={fill=blue!12}]{WP9 Reporting}{1}{31}\ganttbar[inline, bar/.append style={fill=blue!35}]{}{32}{37}\\
+\ganttbar[bar/.append style={fill=white, dashed}]{WP10 Buffer}{33}{35}\\
+\ganttbar[bar/.append style={fill=green!40}]{Finalisation}{36}{37}\\
+\ganttbar[bar/.append style={fill=black!20}]{Vacation}{8}{9}\ganttbar[inline, bar/.append style={fill=black!20}]{}{23}{24}
+\end{ganttchart}
+\caption{Gantt chart. Week 1 starts on 16 November 2026; grey bars are vacation.}
+\label{fig:gantt}
+\end{figure}
 
 \begin{landscape}
 \section*{Appendix C: Full test matrix}
