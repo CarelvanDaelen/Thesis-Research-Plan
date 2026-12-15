@@ -204,25 +204,27 @@ Computation time (Section~\ref{sec:tools}) might limit the number of runs that c
 
 For sub-question 1, the propeller is expected to raise the inlet pressure recovery by a few percent in cruise and more at take-off \citep{katzEffectPropellerEngine1982,renInfluencePropellerSlipstream2021}, and to raise DC(60) considerably \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025}, with time-accurate peaks at the blade-passing frequency above the time-averaged value. With the mass flow and heat exchanger loss fixed, the higher inlet total pressure should lower the required pressure rise. For sub-question 2, the inlet is expected to ingest part of the nacelle boundary layer, so a thinner boundary layer reaches the nacelle--wing junction, delaying separation there and lowering drag, at the cost of a lower inlet recovery. With the propeller on, the lower mass-flow ratio in the faster slipstream is expected to increase spillage drag, while the effect of the outlet jet on lift and flap effectiveness is unclear. For sub-question 3, the higher blade loading at take-off gives more swirl and distortion, so the interaction effects are expected to be stronger, and the required pressure rise highest, as take-off combines the largest cooling demand with the lowest ram pressure.
 
-\begin{table}[h]
+\begin{table}[!h]
 \centering
 \caption{Expected data}
 \label{tab:data}
 \small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{2.4cm}|}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{2.8cm}|}
 \hline
 \textbf{Type of data} & \textbf{File format(s)} & \textbf{How will data be collected (for re-used data: source and terms of use)?} & \textbf{Purpose of processing} & \textbf{Storage location} & \textbf{Who will have access to the data} \\
 \hline
- & & & & & \\
+Validation geometries and data & STEP, CSV & Re-used: TU Delft tests (with permission), NASA report (public) & Validation & TU Delft storage & Me, supervisors \\
 \hline
- & & & & & \\
+Elysian geometry & STEP & Re-used under the AnDREA agreement & Elysian runs & TU Delft storage & Me, supervisors, AnDREA partners \\
 \hline
- & & & & & \\
+Meshes & Fluent mesh & Produced in Ansys & Simulation input & DelftBlue & Me, supervisors \\
+\hline
+CFD solutions and time series & Fluent files, CSV & Produced in Ansys Fluent & Forces, pressures, flow fields & DelftBlue & Me, supervisors, AnDREA partners \\
+\hline
+Post-processed results & CSV, PDF, Python & Own scripts & Answering the research questions & TU Delft storage & Public via the thesis, if the agreement allows it \\
 \hline
 \end{tabular}
 \end{table}
-\prompt{Possible rows: Elysian geometry (CAD), meshes, CFD solution and time-series data, post-processed coefficients and figures, re-used validation datasets.}
 
 % =====================================================================
 \section{Planning}
