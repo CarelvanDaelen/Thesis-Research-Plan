@@ -117,7 +117,7 @@ The simulations are based on a CAD model of the Elysian geometry, the wind tunne
 
 Steady RANS will be used for the configurations without a propeller and to initialise the unsteady runs. The cases with a propeller require URANS with resolved blades, as the unsteady interactions between the propeller and duct need to be captured to answer the research questions.
 
-The simulation will be performed using the SST k-omega turbulence model. A curvature correction will be applied \citep{smirnovSensitizationSSTTurbulence2009}, and the $\gamma$--$Re_\theta$ transition model (Transition SST) will be used to capture the transitional behaviour at the low wind tunnel Reynolds number \citep{mahoAerodynamicsWingIntegratedRamAir2025}. In the TUD-PWF experiments, a zigzag strip at 10\% chord forced transition on the suction side of the main wing, while the flap was left to transition naturally \citep{duivenvoordenAerodynamicPhenomenaPropellerWingFlap2025}; the validation runs will reproduce this. SST has been found to predict flow reversal too readily on a deflected flap \citep{stokkermansValidationComparisonRANS2018}, so the TUD-PWF validation will specifically check the flow over the flap.
+The simulation will be performed using the SST k-omega turbulence model. A curvature correction will be applied \citep{smirnovSensitizationSSTTurbulence2009}, and the $\gamma$--$Re_\theta$ transition model (Transition SST) will be used to capture the transitional behaviour at the low wind tunnel Reynolds number \citep{mahoAerodynamicsWingIntegratedRamAir2025}. SST has been found to predict flow reversal too readily on a deflected flap \citep{stokkermansValidationComparisonRANS2018}, so the TUD-PWF validation will specifically check the flow over the flap.
 
 The meshing strategy is based on similar simulations from the literature. A hybrid mesh is planned, with prism layers on all walls and $y^+ \approx 1$ without wall functions \citep{stokkermansValidationComparisonRANS2018,mahoAerodynamicsWingIntegratedRamAir2025,atalayerAerodynamicInvestigationSduct2017}. It will be refined at the blades, spinner, slipstream, inlet lips, duct bends, outlet jet, nacelle--wing junction and flap. The six-bladed propeller will rotate in a sliding-mesh domain \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025,plijterAerodynamicInteractionEffects2023}. The full model will be meshed without a symmetry plane, either in the wind-tunnel test section with slip walls or in free air with the far field about 20 chords away \citep{atalayerAerodynamicInvestigationSduct2017}, checked with a sensitivity study.
 
@@ -127,11 +127,11 @@ The heat exchanger will be modelled using a tool developed by Elysian. The duct 
 \subsection{Verification and validation}\label{sec:vv}
 \prompt{Mesh and time-step independence (e.g.\ GCI); validation in building blocks (isolated propeller, propeller--wing, duct) with public experimental data, since AnDREA wind-tunnel data comes after the thesis; acceptable agreement per quantity.}
 
-Verification quantifies the numerical error and is performed before the comparison with experiments. A grid convergence study on at least three systematically refined grids will use the grid convergence index method \citep{stokkermansValidationComparisonRANS2018}. The time step will be refined from $2^\circ$ to $1^\circ$ and $0.5^\circ$ of rotation, covering the values used in comparable studies \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025,sturmerUnsteadyCFDSimulations2006,stokkermansValidationComparisonRANS2018,vanarnhemUnconventionalPropellerAirframe2022}, and the largest step whose results match those of the next finer one within a set tolerance will be used. An unsteady run is considered converged when the forces repeat each revolution within a set tolerance.
+Verification quantifies the numerical error and is performed before the comparison with experiments. A grid convergence study on at least three systematically refined grids will use the grid convergence index method \citep{stokkermansValidationComparisonRANS2018}. The time step will be refined from $2^\circ$ to $1^\circ$ and $0.5^\circ$ of rotation, covering the values used in comparable studies \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025,sturmerUnsteadyCFDSimulations2006,stokkermansValidationComparisonRANS2018,vanarnhemUnconventionalPropellerAirframe2022}, and the largest step whose results match those of the next finer one within a set tolerance will be used.
 
 Validation is performed in building blocks with public experimental data. The TUD-PWF model provides two of them, both with the nacelle: the wing--flap configuration with the propeller off and the propeller--wing--flap configuration with the propeller on \citep{duivenvoordenExperimentalInvestigationAerodynamic2022,duivenvoordenAerodynamicPhenomenaPropellerWingFlap2025}. It has no duct, so the duct is validated separately on the diffusing S-duct measured by \citet{wellbornStudyCompressibleFlow1993}. The isolated propeller is validated against thrust and torque measurements of the same XPROP-S propeller at $30^\circ$ blade pitch and 30~m/s, matching the TUD-PWF tests \citep{devriesAerodynamicInteractionPropellers2021}. 
 
-To count as validated, each component will be compared on its own quantities. The isolated propeller will be compared on thrust and power coefficients against $J$; the wing--flap and propeller--wing--flap configurations on surface pressure, wake total pressure and separation location; and the S-duct on total pressure recovery and DC(60) at the duct exit. For each quantity, the difference between CFD and experiment will be assessed against the numerical and experimental uncertainty. Where measurement uncertainties are not published, they will be requested from the authors. Acceptance thresholds will be fixed before the validation runs; where no uncertainty can be obtained, the comparison for that quantity will be reported as qualitative.
+To count as validated, each component will be compared on its own quantities. The isolated propeller will be compared on thrust and power coefficients against $J$; the wing--flap and propeller--wing--flap configurations on surface pressure, wake total pressure and separation location; and the S-duct on total pressure recovery and DC(60) at the duct exit. For each quantity, the difference between CFD and experiment will be assessed against the numerical and experimental uncertainty. Acceptance thresholds will be fixed before the validation runs; where no uncertainty can be obtained, the comparison for that quantity will be reported as qualitative.
 
 As the available wind tunnel data is only time-averaged, only the time-averaged URANS solution, not its amplitudes, phase or blade-passing information, can be validated. When the simulation setup is validated for the TUD-PWF geometry, the same turbulence and transition model, propeller representation, meshing and time-step rules will be used for the Elysian geometry.
 
@@ -140,7 +140,7 @@ As the available wind tunnel data is only time-averaged, only the time-averaged 
 
 Table~\ref{tab:matrix} shows a compact version of the test matrix; the full version is given in Appendix C. The verification and validation runs (V1--V5) come first and fix the simulation settings for the Elysian geometry (Section~\ref{sec:vv}). The runs on the Elysian geometry (E1--E8) vary three things: propeller on or off, take-off or cruise, and duct present or not, so that the interaction effects can be isolated. Sensitivity checks (EV1--EV4) test how the results depend on the position of the duct boundary, the grid or time step, the cooling mass flow and the tunnel walls.
 
-If time permits, additional runs can be added. These would show the effect of the wing and flap on the propeller and inlet (nacelle without wing and flap), separate the effect of the flap deflection from that of the propeller loading (flap retracted at take-off), and show what resolved blades add over an actuator disk model.
+If time permits, runs can be added that isolate the effect of the wing and flap, separate the flap deflection from the propeller loading, or compare resolved blades with an actuator disk.
 
 \begin{table}[h]
 \centering
@@ -246,27 +246,21 @@ WP & Description & Depends on & Duration \\
 \midrule
 WP1 & Literature research & -- & 4 weeks \\
 WP2 & Research plan & WP1 & 2 weeks \\
-WP3 & Set-up: geometries, meshes, solver, DelftBlue, test run for cost & WP2, TUD-PWF CAD & 3 weeks \\
+WP3 & Set-up: geometries, meshes, solver, test run & WP2, TUD-PWF CAD & 3 weeks \\
 WP4 & Verification and validation (V1--V5) & WP3 & 8 weeks \\
-WP5 & Elysian runs without propeller (E1--E4, EV1) & WP4, Elysian geometry and inputs & 3 weeks \\
-WP6 & Elysian runs with propeller (E5--E8, EV2--EV4) & WP5 & 6 weeks, includes vacation \\
-WP7 & Post-processing of each run as it finishes & WP4--WP6 & Ongoing \\
-WP8 & Analysis and answering the research questions & WP6 & 3 weeks \\
-WP9 & Reporting: mid-term, green light draft, final thesis & All & Throughout \\
-WP10 & Buffer, or extra runs if time permits & -- & 3 weeks \\
+WP5 & Elysian runs, propeller off (E1--E4, EV1) & WP4, Elysian inputs & 3 weeks \\
+WP6 & Elysian runs, propeller on (E5--E8, EV2--EV4) & WP5 & 6 weeks, incl.\ vacation \\
+WP7 & Post-processing, per run & WP4--WP6 & Ongoing \\
+WP8 & Analysis of the research questions & WP6 & 3 weeks \\
+WP9 & Reporting: mid-term, green light, final thesis & All & Throughout \\
+WP10 & Buffer or extra runs & -- & 3 weeks \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \textbf{Key review points and milestones}
 
-\begin{itemize}
-  \item Kick-off: 17 November 2026
-  \item Research question and plan deadline: 18 December 2026
-  \item Mid-term Review: week of 22 March 2027
-  \item Green light Review: week of 21 June 2027
-  \item Finalisation: weeks of 19 and 26 July 2027
-\end{itemize}
+Kick-off 17 November 2026; research question and plan deadline 18 December 2026; mid-term review in the week of 22 March 2027; green light review in the week of 21 June 2027; finalisation in the weeks of 19 and 26 July 2027.
 
 \textbf{Risks and contingencies}
 
@@ -278,9 +272,9 @@ WP10 & Buffer, or extra runs if time permits & -- & 3 weeks \\
 \toprule
 Risk & Effect on the project & Contingency \\
 \midrule
-Elysian geometry, agreement or inputs arrive late & Elysian runs (WP5--WP6) delayed & Complete validation first, which does not need them; set up the boundary conditions with placeholder values \\
-Elysian tool does not work in Fluent & No realistic duct boundary condition & Standard mass-flow boundary conditions, with Elysian's heat exchanger loss added afterwards \\
-DelftBlue limits: not enough CPU hours, or too little memory per job (250 GB) & Fewer cases or coarser meshes than planned & Request the faculty research share early and measure the cost in WP3; use the coarsest verified grid and time step; drop optional runs, then cruise URANS runs \\
+Elysian geometry or inputs arrive late & WP5--WP6 delayed & Validate first; set up boundary conditions with placeholder values \\
+Elysian tool does not work in Fluent & No realistic duct boundary condition & Standard mass-flow boundary conditions; add heat exchanger loss afterwards \\
+DelftBlue limits on CPU hours and memory per job & Fewer cases or coarser meshes & Request research share early; measure cost in WP3; drop optional, then cruise URANS runs \\
 \bottomrule
 \end{tabular}
 \end{table}
