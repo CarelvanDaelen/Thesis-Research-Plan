@@ -4,11 +4,11 @@
 % Grey \prompt{...} lines are writing guidance: delete each one once the
 % section is written (or set \showpromptsfalse below to hide them all).
 % =====================================================================
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[scaled=0.95]{helvet}          % Arial-like body text, as in the template
+\usepackage{helvet}                      % Arial-like body text, 10 pt
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath}
@@ -201,6 +201,8 @@ Computation time (Section~\ref{sec:tools}) might limit the number of runs that c
 
 \subsection{Expected data and results}
 \prompt{Briefly describe the expected results per sub-question, then list the data the project produces or reuses in Table~\ref{tab:data}.}
+
+For sub-question 1, the propeller is expected to raise the inlet pressure recovery by a few percent in cruise and more at take-off \citep{katzEffectPropellerEngine1982,renInfluencePropellerSlipstream2021}, and to raise DC(60) considerably \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025}, with time-accurate peaks at the blade-passing frequency above the time-averaged value. With the mass flow and heat exchanger loss fixed, the higher inlet total pressure should lower the required pressure rise. For sub-question 2, the inlet is expected to ingest part of the nacelle boundary layer, so a thinner boundary layer reaches the nacelle--wing junction, delaying separation there and lowering drag, at the cost of a lower inlet recovery. With the propeller on, the lower mass-flow ratio in the faster slipstream is expected to increase spillage drag, while the effect of the outlet jet on lift and flap effectiveness is unclear. For sub-question 3, the higher blade loading at take-off gives more swirl and distortion, so the interaction effects are expected to be stronger, and the required pressure rise highest, as take-off combines the largest cooling demand with the lowest ram pressure.
 
 \begin{table}[h]
 \centering
