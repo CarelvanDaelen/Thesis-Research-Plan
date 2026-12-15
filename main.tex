@@ -215,7 +215,7 @@ For sub-question 1, the propeller is expected to raise the inlet pressure recove
 \hline
 Validation geometries and data & STEP, CSV & Re-used: TU Delft tests (with permission), NASA report (public) & Validation & TU Delft storage & Me, supervisors \\
 \hline
-Elysian geometry & STEP & Re-used under the AnDREA agreement & Elysian runs & TU Delft storage & Me, supervisors, AnDREA partners \\
+Elysian geometry and inputs (mass flows, conditions, heat exchanger loss) & STEP, CSV & Re-used under the AnDREA agreement & Elysian runs & TU Delft storage & Me, supervisors, AnDREA partners \\
 \hline
 Meshes & Fluent mesh & Produced in Ansys & Simulation input & DelftBlue & Me, supervisors \\
 \hline
@@ -316,7 +316,7 @@ V2b & TUD-PWF & -- & -- & $\alpha$ 0$^\circ$, flap 0$^\circ$ & RANS & as V2a & -
 V3 & TUD-PWF & \yes & -- & $\alpha$ 8$^\circ$, flap 15$^\circ$, $J$ 0.8 & URANS & 2 grids & 2$^\circ$, 1$^\circ$, 0.5$^\circ$ & -- & Duivenvoorden; V2a \\
 V4 & TUD-PWF & \yes & -- & $\alpha$ 0$^\circ$, flap 0$^\circ$, $J$ 1.0 & URANS & frozen & frozen & -- & Duivenvoorden; V2b \\
 V5 & Wellborn S-duct & -- & \yes & Mach 0.6 & RANS & 3 grids & -- & as test & Wellborn: recovery, DC(60) \\
-\midruleSync
+\midrule
 \multicolumn{10}{@{}l}{\textbf{Main runs, Elysian geometry}} \\
 E1 & Elysian & -- & \yes & CR, flap 0$^\circ$ & RANS & frozen & -- & nominal & E3 \\
 E2 & Elysian & -- & \yes & TO, flap TBD & RANS$^\dagger$ & frozen & -- & nominal & E4 \\
