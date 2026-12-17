@@ -19,6 +19,7 @@
 \usepackage{xcolor}
 \usepackage[parfill]{parskip}             % blank line between paragraphs, no indent
 \usepackage{titlesec}
+\usepackage{needspace}
 \usepackage{caption}
 \usepackage{pgfgantt}
 \usepackage{pdflscape}                    % landscape page for the full test matrix
@@ -74,7 +75,7 @@ These ducts add considerable drag. For Elysian Aircraft's E9X concept at mid-cru
 
 % \prompt{State of the art, per theme: propeller--wing interaction; inlet in a propeller slipstream; cooling-duct and heat-exchanger aerodynamics; high-lift and flap interaction; numerical methods (fidelity, turbulence models, cost).}
 Several recent designs place scoop inlets on the nacelle, in the slipstream of the propeller \citep{kellerAerodynamicAssessmentPropellerDriven,schmidtCFDStudiesAllelectric}.
-The propeller raises the total pressure ahead of the inlet: in wind-tunnel tests, the recovery of a cooling inlet rose by 5\% in cruise and 20\% in climb \citep{katzEffectPropellerEngine1982}, but at the cost of increased distortion \citep{renInfluencePropellerSlipstream2021}. For a bifurcated turboprop inlet, a higher propeller loading (blade pitch or rotational speed) raised the recovery by only 0.3\%, but the distortion coefficient DC(60) by 40--51\% \citep{zhengInvestigationPerformanceBifurcated2025}.
+In wind-tunnel tests, the propeller raised the recovery of a cooling inlet by up to 5\% in cruise and about 20\% in climb, mainly by reducing separation inside it \citep{katzEffectPropellerEngine1982}. For an S-shaped engine intake, distortion also rose \citep{renInfluencePropellerSlipstream2021}. For a bifurcated turboprop inlet, a higher propeller loading (blade pitch or rotational speed) raised the recovery by only 0.3\%, but the distortion coefficient DC(60) by 40--51\% \citep{zhengInvestigationPerformanceBifurcated2025}.
 These recovery gains are often measured against the freestream total pressure, so the work done by the propeller is counted as inlet performance. The recovery can therefore rise while the duct itself performs worse: for a propfan engine inlet, the recovery rose by 10--13\% while the duct loss coefficient almost tripled \citep{zhaoResearchAerodynamicInfluence2024}.
 %Ingesting the nacelle boundary layer, on the other hand, lowers the inlet recovery: on a twin-scoop turboprop inlet, a boundary-layer diverter raised the recovery by about 4\% \citep{19900000695}.
 
@@ -87,7 +88,7 @@ The simulation that comes closest to combining the three groups modelled a prope
 It only considered cruise, where no swirl effect on the duct was found, and recommended studying the inlet at higher propeller loading, such as take-off and climb. This matters because the critical case for cooling is not cruise but hot-day take-off \citep{kellermannDesignOptimizationRam2020,nozinskiPhysicallyBasedHeat2024}, with heavily loaded blades and a deflected flap.
 
 % \prompt{Research gap: one sentence stating the gap, evidence that it exists (what the closest papers simplify), and which part of it this project addresses.}
-To my knowledge, no study has simulated the effect of an unsteady, blade-resolved propeller slipstream on a cooling inlet and outlet with the wing, nacelle and flap present, although several studies explicitly recommend it \citep{keusWingIntegratedCoolingInlets2026,mahoAerodynamicsWingIntegratedRamAir2025,disselBalanceDragWhen,duivenvoordenAerodynamicPhenomenaPropellerWingFlap2025,atalayerAerodynamicInvestigationSduct2017}. Resolving the blades matters, because actuator models deviate from resolved blades near the blade root and nacelle \citep{stokkermansValidationComparisonRANS2018,stokkermansAerodynamicsPropellersInteraction2020}, which is exactly the part of the slipstream the inlet ingests. This thesis addresses this gap for a duct at cruise and take-off. This is simulated at a prescribed cooling mass flow, as if set by an actively controlled cooling system, which will quantify the pressure rise required for the system rather than the mass flow drawn by a passive duct.
+To my knowledge, no study has simulated the effect of an unsteady, blade-resolved propeller slipstream on a cooling inlet and outlet with the wing, nacelle and flap present, although several studies explicitly recommend it \citep{keusWingIntegratedCoolingInlets2026,mahoAerodynamicsWingIntegratedRamAir2025,disselBalanceDragWhen,duivenvoordenAerodynamicPhenomenaPropellerWingFlap2025,atalayerAerodynamicInvestigationSduct2017}. Resolving the blades matters, because the inlet recovery and distortion vary with the blade position \citep{renInfluencePropellerSlipstream2021}, which a steady actuator disk cannot capture. Actuator models also deviate from resolved blades close to the nacelle \citep{stokkermansValidationComparisonRANS2018,stokkermansAerodynamicsPropellersInteraction2020}, where the inlet is located. This thesis addresses this gap for a duct at cruise and take-off. This is simulated at a prescribed cooling mass flow, as if set by an actively controlled cooling system, which will quantify the pressure rise required for the system rather than the mass flow drawn by a passive duct.
 
 % =====================================================================
 \section{Research Questions}
@@ -96,6 +97,7 @@ To my knowledge, no study has simulated the effect of an unsteady, blade-resolve
 How do a blade-resolved propeller slipstream and a nacelle-mounted cooling duct inlet and outlet on a nacelle-wing-flap configuration interact at a prescribed cooling mass flow?
 
 
+\needspace{10\baselineskip} % keeps the heading on the same page as the sub-questions
 \textbf{Sub-questions}
 \begin{enumerate}[label=\arabic*.]
   \item How, and by how much, does the propeller slipstream change the inlet pressure recovery and distortion, both time-averaged and time-accurate, and the required pressure rise of the cooling duct?
@@ -122,7 +124,7 @@ The SST $k$--$\omega$ turbulence model will be used. A curvature correction will
 
 The meshing strategy is based on similar simulations from the literature. A hybrid mesh is planned, with prism layers on all walls and $y^+ \approx 1$ without wall functions \citep{stokkermansValidationComparisonRANS2018,mahoAerodynamicsWingIntegratedRamAir2025,atalayerAerodynamicInvestigationSduct2017}. It will be refined at the blades, spinner, slipstream, inlet lips, duct bends, outlet jet, nacelle--wing junction and flap. The six-bladed propeller will rotate in a sliding-mesh domain \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025,plijterAerodynamicInteractionEffects2023}. The full model will be meshed without a symmetry plane, either in the wind-tunnel test section with slip walls or in free air with the far field about 20 chords away \citep{atalayerAerodynamicInvestigationSduct2017}, checked with a sensitivity study.
 
-The duct inlet and outlet are resolved; the duct section with the heat exchanger is replaced by boundary conditions, connected to a tool developed by Elysian, that set the mass flow. The pressure rise required from the cooling system will follow from the mass-flow-weighted, time-averaged total pressure at the two boundary faces, taken from the CFD solution, plus the total-pressure loss of the heat exchanger and omitted duct section at the prescribed mass flow, taken from Elysian's tool: $\Delta p_{0,\mathrm{req}} = p_{0,\mathrm{out}} - p_{0,\mathrm{in}} + \Delta p_{0,\mathrm{HX}}$.
+The duct inlet and outlet are resolved; the duct section with the heat exchanger is replaced by boundary conditions, connected to a tool developed by Elysian, that set the mass flow. The pressure rise required from the cooling system will follow from the mass-flow-weighted, time-averaged total pressure at the two boundary faces, from the CFD solution, plus the total-pressure loss of the heat exchanger and omitted duct section at the prescribed mass flow, from Elysian's tool: $\Delta p_{0,\mathrm{req}} = p_{0,\mathrm{out}} - p_{0,\mathrm{in}} + \Delta p_{0,\mathrm{HX}}$.
 
 
 \subsection{Verification and validation}\label{sec:vv}
