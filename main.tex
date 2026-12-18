@@ -116,13 +116,13 @@ How do a blade-resolved propeller slipstream and a nacelle-mounted cooling duct 
 \subsection{Simulation approach and set-up}\label{sec:setup}
 \prompt{Geometry and configurations (which duct first, cruise and high-lift); propeller representation (resolved blades on a sliding mesh vs actuator methods); turbulence model and corrections (k-$\omega$ SST vs Spalart--Allmaras); transition; mesh strategy and y+ target; domain (free air vs tunnel walls, half model); heat-exchanger boundary condition; time step and periodic convergence. Justify each choice with a source or trade-off, consistent with the simulation configuration register.}
 
-The simulations are based on a CAD model of the Elysian geometry, the wind tunnel model that includes propeller, wing, nacelle, flap and S-duct. All runs are performed at wind tunnel Reynolds numbers, as required for validation, with Elysian's design conditions scaled to the tunnel.
+The simulations are based on a CAD model of the Elysian geometry, the wind tunnel model that includes propeller, wing, nacelle, flap and S-duct. All runs are performed at wind tunnel Reynolds numbers, for later comparison with the tunnel tests, with Elysian's design conditions scaled to the tunnel.
 
 Steady RANS will be used for the configurations without a propeller and to initialise the unsteady runs. The cases with a propeller require URANS with resolved blades, as the unsteady interactions between the propeller and duct need to be captured to answer the research questions.
 
-The SST $k$--$\omega$ turbulence model will be used. A curvature correction will be applied \citep{smirnovSensitizationSSTTurbulence2009}, and the $\gamma$--$Re_\theta$ transition model (Transition SST) will be used to capture the transitional behaviour at the low wind tunnel Reynolds number \citep{mahoAerodynamicsWingIntegratedRamAir2025}. SST has been found to predict flow reversal too readily on a deflected flap \citep{stokkermansValidationComparisonRANS2018}, so the TUD-PWF validation will specifically check the flow over the flap.
+The SST $k$--$\omega$ turbulence model will be used, as in comparable propeller--inlet studies \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025}, with a curvature correction \citep{smirnovSensitizationSSTTurbulence2009} and the $\gamma$--$Re_\theta$ transition model, which \citet{mahoAerodynamicsWingIntegratedRamAir2025} needed to match measured airfoil drag. SST predicts separation on a deflected flap too early, where Spalart--Allmaras (SA) performs better \citep{stokkermansValidationComparisonRANS2018}, so both will be compared on the propeller-off validation case.
 
-The meshing strategy is based on similar simulations from the literature. A hybrid mesh is planned, with prism layers on all walls and $y^+ \approx 1$ without wall functions \citep{stokkermansValidationComparisonRANS2018,mahoAerodynamicsWingIntegratedRamAir2025,atalayerAerodynamicInvestigationSduct2017}. It will be refined at the blades, spinner, slipstream, inlet lips, duct bends, outlet jet, nacelle--wing junction and flap. The six-bladed propeller will rotate in a sliding-mesh domain \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025,plijterAerodynamicInteractionEffects2023}. The full model will be meshed without a symmetry plane, either in the wind-tunnel test section with slip walls or in free air with the far field about 20 chords away \citep{atalayerAerodynamicInvestigationSduct2017}, checked with a sensitivity study.
+As in similar studies, a hybrid mesh is planned, with prism layers on all walls and $y^+ \approx 1$ without wall functions \citep{stokkermansValidationComparisonRANS2018,mahoAerodynamicsWingIntegratedRamAir2025,atalayerAerodynamicInvestigationSduct2017}. It will be refined at the blades, spinner, slipstream, inlet lips, duct bends, outlet jet, nacelle--wing junction and flap. The six-bladed propeller will rotate in a sliding-mesh domain \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025,plijterAerodynamicInteractionEffects2023}. The full model will be meshed without a symmetry plane, either in the wind-tunnel test section with slip walls or in free air with the far field about 20 chords away \citep{atalayerAerodynamicInvestigationSduct2017}, checked with a sensitivity study.
 
 The duct inlet and outlet are resolved; the duct section with the heat exchanger is replaced by boundary conditions, connected to a tool developed by Elysian, that set the mass flow. The pressure rise required from the cooling system will follow from the mass-flow-weighted, time-averaged total pressure at the two boundary faces, from the CFD solution, plus the total-pressure loss of the heat exchanger and omitted duct section at the prescribed mass flow, from Elysian's tool: $\Delta p_{0,\mathrm{req}} = p_{0,\mathrm{out}} - p_{0,\mathrm{in}} + \Delta p_{0,\mathrm{HX}}$.
 
@@ -134,16 +134,16 @@ Verification quantifies the numerical error and is performed before the comparis
 
 Validation is performed in building blocks with public experimental data. The TUD-PWF model provides two of them, both with the nacelle: the wing--flap configuration with the propeller off and the propeller--wing--flap configuration with the propeller on \citep{duivenvoordenExperimentalInvestigationAerodynamic2022,duivenvoordenAerodynamicPhenomenaPropellerWingFlap2025}. It has no duct, so the duct is validated separately on the diffusing S-duct measured by \citet{wellbornStudyCompressibleFlow1993}. The isolated propeller is validated against thrust and torque measurements of the same XPROP-S propeller at $30^\circ$ blade pitch and 30~m/s, matching the TUD-PWF tests \citep{devriesAerodynamicInteractionPropellers2021}. 
 
-To count as validated, each component will be compared on its own quantities. The isolated propeller will be compared on thrust and power coefficients against $J$; the wing--flap and propeller--wing--flap configurations on surface pressure, wake total pressure and separation location; and the S-duct on total pressure recovery and DC(60) at the duct exit. For each quantity, the difference between CFD and experiment will be assessed against the numerical and experimental uncertainty. Acceptance thresholds will be fixed before the validation runs; where no uncertainty can be obtained, the comparison for that quantity will be reported as qualitative.
+To count as validated, each component will be compared on its own quantities. The isolated propeller will be compared on thrust and power coefficients against the advance ratio $J$; the wing--flap and propeller--wing--flap configurations on surface pressure, wake total pressure and separation location; and the S-duct on wall pressure, separation and exit total pressure. For each quantity, the difference between CFD and experiment will be assessed against the numerical and experimental uncertainty. Acceptance thresholds will be fixed before the validation runs; where no uncertainty can be obtained, the comparison for that quantity will be reported as qualitative.
 
-As the available wind tunnel data is only time-averaged, only the time-averaged URANS solution can be validated. When the simulation setup is validated for the TUD-PWF geometry, the same turbulence and transition model, propeller representation, meshing and time-step rules will be used for the Elysian geometry.
+As the available wind tunnel data is only time-averaged, only the time-averaged URANS solution can be validated. The validated models, mesh and time-step rules are then kept for the Elysian geometry.
 
 \subsection{Test matrix and analysis}
 \prompt{Reference cases needed to isolate interaction effects; case list per sub-question; metrics (propeller, inlet, duct/outlet, wing/flap); thrust--drag and cooling-drag bookkeeping; time- and phase-averaging.}
 
-Table~\ref{tab:matrix} shows a compact version of the test matrix; the full version is given in Appendix C. The verification and validation runs (V1--V5) come first and fix the simulation settings for the Elysian geometry (Section~\ref{sec:vv}). The runs on the Elysian geometry (E1--E8) vary three things: propeller on or off, take-off or cruise, and duct present or not, so that the interaction effects can be isolated. 
+Table~\ref{tab:matrix} shows a compact version of the test matrix; the full version is given in Appendix C. The verification and validation runs (V1--V5) come first. The runs on the Elysian geometry (E1--E8) vary three things: propeller on or off, take-off or cruise, and duct present or not, to isolate the interaction effects. 
 
-For each condition, the propeller effect, the duct effect and their interaction term are found by comparing the four Elysian runs. The propeller is evaluated on thrust, power and efficiency; the inlet on mass-flow-weighted total pressure recovery, DC(60) and swirl at the aerodynamic interface plane (AIP); the duct on the required pressure rise and the hydraulic pumping power $P_h = \Delta p_{0,\mathrm{req}} Q$; and the wing and flap on surface pressure, separation, lift and drag. Forces are integrated per component, so that propeller thrust is separated from airframe drag; the cooling drag follows from the forces on the resolved duct walls and the flow through the two boundary faces, together with the change in external drag. Results are time-averaged over whole revolutions after periodic convergence, and phase-averaged per blade passage for the inlet distortion.
+For each condition, the propeller effect, the duct effect and their interaction term are found by comparing the four Elysian runs. The propeller is evaluated on thrust, power and efficiency; the inlet on mass-flow-weighted total pressure recovery, DC(60) and swirl at the aerodynamic interface plane (AIP); the duct on the required pressure rise and the hydraulic pumping power $P_h = \Delta p_{0,\mathrm{req}} Q$, with volume flow $Q$; and the wing and flap on surface pressure, separation, lift and drag. Forces are integrated per component, so that propeller thrust is separated from airframe drag; the cooling drag follows from the forces on the resolved duct walls and the flow through the two boundary faces, together with the change in external drag. Results are time-averaged over whole revolutions after periodic convergence, and phase-averaged per blade passage for the inlet distortion.
 
 
 Sensitivity checks (EV1--EV4) test how the results depend on the position of the duct boundary, the grid or time step, the cooling mass flow and the tunnel walls.
@@ -164,7 +164,7 @@ If time permits, runs can be added that isolate the effect of the wing and flap,
 \multicolumn{7}{@{}l}{\textbf{Verification and validation}} \\
 V1 & XPROP-S alone & \yes & -- & $J$ = 0.8 and 1.0 & RANS & Thrust and torque \\
 V2--V4 & TUD-PWF & --/\yes & -- & $\alpha$ 0$^\circ$, flap 0$^\circ$; $\alpha$ 8$^\circ$, flap 15$^\circ$ & RANS (prop off), URANS (prop on) & Pressure, wake, separation \\
-V5 & Wellborn S-duct & -- & \yes & Mach 0.6 & RANS & Recovery, DC(60) \\
+V5 & Wellborn S-duct & -- & \yes & Mach 0.6 & RANS & Exit total pressure, separation \\
 \midrule
 \multicolumn{7}{@{}l}{\textbf{Main runs}} \\
 E1--E4 & Elysian & -- & \yes/-- & CR, TO & RANS & Propeller-off baselines \\
@@ -181,21 +181,21 @@ EV1--EV4 & Elysian & --/\yes & \yes & TO & RANS/URANS & Duct boundary, grid or t
 
 The simulations will be performed in Ansys Fluent, which has been used for a comparable propeller--wing--flap study \citep{plijterAerodynamicInteractionEffects2023}. Python scripts will be used for further processing, such as time and phase averaging and computing pressure recovery, DC(60) and force breakdowns.
 
-The simulations will be run on the TU Delft supercomputer DelftBlue. Jobs are queued and prioritised by fair share, so no fixed compute budget is assigned in advance \citep{dhpcDelftBlueAccounting}. As an indication of cost, a comparable URANS run with 190 million cells required about 82,000 CPU hours \citep{plijterAerodynamicInteractionEffects2023}. With six full propeller-on runs, the total is in the order of 500,000 CPU hours, excluding grid and sensitivity studies. Additional resources through the faculty research share may therefore be needed.
+The simulations will be run on a faculty research computing share, which provides much more computing power than a student account, and long runs can be restarted between jobs. As an indication of cost, a comparable URANS run with 190 million cells required about 82,000 CPU hours \citep{plijterAerodynamicInteractionEffects2023}. With six full propeller-on runs, the total is in the order of 500,000 CPU hours, excluding grid and sensitivity studies.
 
 \subsection{Limitations}
 \prompt{Limitations of the simulation environment and set-up: URANS assumptions, simplified heat exchanger, no own validation data, number of cases the budget allows.}
 
-The strongest limitation is the lack of experimental data for the Elysian geometry. As a result, the absolute values might have an unknown error, although differences between configurations are expected to be more reliable. To mitigate this, the method is verified and validated on comparable geometries (Section~\ref{sec:vv}).
+The strongest limitation is the lack of experimental data for the Elysian geometry. As a result, the absolute values might have an unknown error, although differences between configurations are expected to be more reliable. To mitigate this, the method is verified and validated on comparable geometries (Section~\ref{sec:vv}). The results also hold for the tunnel Reynolds number, not for full scale.
 
 The validation data are also only time-averaged (Section~\ref{sec:vv}), so the unsteady results remain unvalidated. Unsteady loads and fluctuations can only be compared with other published time-accurate data, which checks trends but does not validate them.
 
-Further limiting the validation, the propeller is validated separately from the duct, while exactly this interaction is what is being studied. Unknown errors in the intake flow could therefore be present. If time permits, an additional validation case on propeller--intake interaction can be added.
+Further limiting the validation, the propeller is validated separately from the duct, while exactly this interaction is what is being studied. Unknown errors in the intake flow could therefore be present.
 % Candidate sources (suitability not yet checked):
 % - Time-accurate data: Sinnige et al. 2018, Zheng 2025.
 % - Propeller--intake case: Zheng 2025, Ruiz-Calavera 2010.
 
-Because the duct section is replaced by boundary conditions, the total pressure and DC(60) cannot be modelled properly from the second boundary face in the duct onwards, and the effect of the outlet jet on the wing and flap is changed in unknown ways. Moving the inlet-side boundary face (EV1) checks that the inlet results do not depend on where the duct is cut; the effect on the outlet jet remains a limitation.
+Because the duct section is replaced by boundary conditions, the flow entering the outlet is idealised, which changes the effect of the outlet jet on the wing and flap in unknown ways. Moving the inlet-side boundary face (EV1) checks that the inlet results do not depend on where the duct is cut; the effect on the outlet jet remains a limitation.
 
 The boundary conditions also set the mass flow, so the flow that a passive duct would draw remains unknown. A set mass flow is only accurate if the actual duct has a device, such as a fan or a controllable exit, that sets it. Runs with a varied mass flow (EV3) show the effect of changing it.
 
@@ -211,7 +211,7 @@ Computation time (Section~\ref{sec:tools}) might limit the number of runs that c
 \subsection{Expected data and results}
 \prompt{Briefly describe the expected results per sub-question, then list the data the project produces or reuses in Table~\ref{tab:data}.}
 
-For sub-question 1, the propeller is expected to raise the inlet pressure recovery by a few percent in cruise and more at take-off \citep{katzEffectPropellerEngine1982,renInfluencePropellerSlipstream2021}, and to raise DC(60) considerably \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025}, with time-accurate peaks at the blade-passing frequency above the time-averaged value. With the mass flow and heat exchanger loss fixed, the higher inlet total pressure should lower the required pressure rise. For sub-question 2, the inlet is expected to ingest part of the nacelle boundary layer, so a thinner boundary layer reaches the nacelle--wing junction, delaying separation there and lowering drag, at the cost of a lower inlet recovery. With the propeller on, the lower mass-flow ratio in the faster slipstream is expected to increase spillage drag, while the effect of the outlet jet on lift and flap effectiveness is unclear. For sub-question 3, the higher blade loading at take-off gives more swirl and distortion, so the interaction effects are expected to be stronger, and the required pressure rise highest, as take-off combines the largest cooling demand with the lowest ram pressure.
+For sub-question 1, the propeller is expected to raise the inlet pressure recovery by a few percent in cruise and more at take-off \citep{katzEffectPropellerEngine1982,renInfluencePropellerSlipstream2021}, and to raise DC(60) considerably \citep{renInfluencePropellerSlipstream2021,zhengInvestigationPerformanceBifurcated2025}, with time-accurate peaks at the blade-passing frequency above the time-averaged value. With the mass flow and heat exchanger loss fixed, the higher inlet total pressure should lower the required pressure rise. For sub-question 2, the inlet is expected to ingest part of the nacelle boundary layer, so a thinner boundary layer reaches the nacelle--wing junction, delaying separation there and lowering drag, at the cost of a lower inlet recovery. With the propeller on, the lower mass-flow ratio in the faster slipstream may increase spillage drag, although less spillage was also found \citep{katzEffectPropellerEngine1982}, while the effect of the outlet jet on lift and flap effectiveness is unclear. For sub-question 3, the higher blade loading at take-off gives more swirl and distortion, so the interaction effects are expected to be stronger, and the required pressure rise highest, as take-off combines the largest cooling air flow with the lowest ram pressure \citep{giuffreThermalManagementSystem2025}.
 
 \setlength{\intextsep}{6pt}
 \begin{table}[!h]
@@ -223,13 +223,13 @@ For sub-question 1, the propeller is expected to raise the inlet pressure recove
 \hline
 \textbf{Type of data} & \textbf{File format(s)} & \textbf{Source and terms of use} & \textbf{Purpose of processing} & \textbf{Storage location} & \textbf{Data access} \\
 \hline
-Validation geometries and data & STEP, CSV & Re-used: TU Delft tests (with permission), NASA report (public) & Validation & TU Delft storage & Me, supervisors \\
+Validation geometries and data & STEP, CSV & Re-used: TU Delft dataset, NASA report (both public) & Validation & TU Delft storage & Me, supervisors \\
 \hline
 Elysian geometry and inputs & STEP, CSV & Re-used under the AnDREA agreement & Elysian runs & TU Delft storage & Me, supervisors, AnDREA partners \\
 \hline
-Meshes & Fluent mesh & Produced in Ansys & Simulation input & DelftBlue & Me, supervisors \\
+Meshes & Fluent mesh & Produced in Ansys & Simulation input & Faculty cluster & Me, supervisors \\
 \hline
-CFD solutions and time series & Fluent files, CSV & Produced in Ansys Fluent & Forces, pressures, flow fields & DelftBlue & Me, supervisors, AnDREA partners \\
+CFD solutions and time series & Fluent files, CSV & Produced in Ansys Fluent & Forces, pressures, flow fields & Faculty cluster & Me, supervisors, AnDREA partners \\
 \hline
 Post-processed results & CSV, PDF, Python & Own scripts & Answering research questions & TU Delft storage & Public via thesis, if agreement allows \\
 \hline
@@ -237,6 +237,7 @@ Post-processed results & CSV, PDF, Python & Own scripts & Answering research que
 \end{table}
 
 % =====================================================================
+\needspace{8\baselineskip} % keeps the heading with the work packages
 \section{Planning}
 \prompt{Template: work packages (no more than 10) and their links; restrictions on the tasks; contingencies for the main risks; a schedule with time estimates (some tasks concurrent) including the key review points (Kick-off, Research Proposal, Mid-term Review, Green light Review), milestones (end of experimental phases) and deliverables. Remember holidays, breaks and buffers. The Gantt chart can go in Appendix B.}
 
@@ -283,7 +284,7 @@ Risk & Effect on the project & Contingency \\
 \midrule
 Elysian geometry or inputs arrive late & WP5--WP6 delayed & Validate first; set up boundary conditions with placeholder values \\
 Elysian tool does not work in Fluent & No realistic duct boundary condition & Standard mass-flow boundary conditions; add heat exchanger loss afterwards \\
-DelftBlue limits on CPU hours and memory per job & Fewer cases or coarser meshes & Request research share early; measure cost in WP3; drop optional, then cruise URANS runs \\
+Limited computing time or memory per job & Fewer cases or coarser meshes & Measure cost in WP3; drop optional, then cruise URANS runs \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -372,7 +373,7 @@ V2a & TUD-PWF & -- & -- & $\alpha$ 8$^\circ$, flap 15$^\circ$ & RANS$^\dagger$ &
 V2b & TUD-PWF & -- & -- & $\alpha$ 0$^\circ$, flap 0$^\circ$ & RANS & as V2a & -- & -- & Duivenvoorden: pressure, wake, separation \\
 V3 & TUD-PWF & \yes & -- & $\alpha$ 8$^\circ$, flap 15$^\circ$, $J$ 0.8 & URANS & 2 grids & 2$^\circ$, 1$^\circ$, 0.5$^\circ$ & -- & Duivenvoorden; V2a \\
 V4 & TUD-PWF & \yes & -- & $\alpha$ 0$^\circ$, flap 0$^\circ$, $J$ 1.0 & URANS & frozen & frozen & -- & Duivenvoorden; V2b \\
-V5 & Wellborn S-duct & -- & \yes & Mach 0.6 & RANS & 3 grids & -- & as test & Wellborn: recovery, DC(60) \\
+V5 & Wellborn S-duct & -- & \yes & Mach 0.6 & RANS & 3 grids & -- & as test & Wellborn: wall and exit total pressure \\
 \midrule
 \multicolumn{10}{@{}l}{\textbf{Main runs, Elysian geometry}} \\
 E1 & Elysian & -- & \yes & CR, flap 0$^\circ$ & RANS & frozen & -- & nominal & E3 \\
