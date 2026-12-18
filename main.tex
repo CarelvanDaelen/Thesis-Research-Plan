@@ -234,6 +234,9 @@ CFD solutions and time series & Fluent files, CSV & Produced in Ansys Fluent & F
 Post-processed results & CSV, PDF, Python & Own scripts & Answering research questions & TU Delft storage & Public via thesis, if agreement allows \\
 \hline
 \end{tabular}
+
+\smallskip
+\normalsize\noindent\parbox{\linewidth}{After the thesis, set-up files, scripts and processed results are kept for at least 10 years following the TU Delft data policy; Elysian data only as far as the AnDREA agreement allows.}
 \end{table}
 
 % =====================================================================
@@ -256,10 +259,10 @@ WP & Description & Depends on & Duration \\
 \midrule
 WP1 & Literature research & -- & 4 weeks \\
 WP2 & Research plan & WP1 & 2 weeks \\
-WP3 & Set-up: geometries, meshes, solver, test run & WP2 & 3 weeks \\
+WP3 & Set-up: geometries, meshes, solver, test run & WP2 & 5 weeks, incl.\ 2 vacation \\
 WP4 & Verification and validation (V1--V5) & WP3 & 8 weeks \\
 WP5 & Elysian runs, propeller off (E1--E4, EV1) & WP4, Elysian inputs & 3 weeks \\
-WP6 & Elysian runs, propeller on (E5--E8, EV2--EV4) & WP5 & 6 weeks, incl.\ vacation \\
+WP6 & Elysian runs, propeller on (E5--E8, EV2--EV4) & WP5 & 8 weeks, incl.\ 2 vacation \\
 WP7 & Post-processing, per run & WP4--WP6 & Ongoing \\
 WP8 & Analysis of the research questions & WP6 & 3 weeks \\
 WP9 & Reporting: mid-term, green light, final thesis & All & Throughout \\
@@ -283,8 +286,14 @@ Kick-off 17 November 2026; research question and plan deadline 18 December 2026;
 Risk & Effect on the project & Contingency \\
 \midrule
 Elysian geometry or inputs arrive late & WP5--WP6 delayed & Validate first; set up boundary conditions with placeholder values \\
+\addlinespace[2pt]
 Elysian tool does not work in Fluent & No realistic duct boundary condition & Standard mass-flow boundary conditions; add heat exchanger loss afterwards \\
+\addlinespace[2pt]
 Limited computing time or memory per job & Fewer cases or coarser meshes & Measure cost in WP3; drop optional, then cruise URANS runs \\
+\addlinespace[2pt]
+Validation does not match the experiment & Method not credible & Check numerics and set-up first, then compare pre-chosen models; never tune to the data; time-box and report as model uncertainty \\
+\addlinespace[2pt]
+URANS runs do not converge periodically & Delayed or unusable results & Check whether the unsteadiness is numerical or physical; adjust time step or initialisation \\
 \bottomrule
 \end{tabular}
 \end{table}
